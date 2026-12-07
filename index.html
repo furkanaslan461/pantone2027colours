@@ -6,16 +6,16 @@
        ========================================================================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TREND COLOUR GUESSER — Pantone® Trend Studio &amp; Color Matcher</title>
+  <title>TREND COLOUR GUESSER</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter (UI), Playfair Display (Editorial), JetBrains Mono (Color Codes) -->
+  <!-- Google Fonts: Outfit (Headtitles), Inter (UI), Space Mono (Color Codes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
 
@@ -30,8 +30,9 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            serif: ['Outfit', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
           },
           boxShadow: {
             'swatch': '0 14px 30px -10px rgba(0, 0, 0, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.05)',
@@ -92,28 +93,18 @@
 <body class="bg-stone-50 text-stone-900 dark:bg-slate-950 dark:text-stone-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
 
   <!-- ==========================================================================
-       2. TOP EDITORIAL HEADER & BUILT-IN API KEY CONFIGURATION BAR
+       2. TOP EDITORIAL HEADER
        ========================================================================== -->
   <header class="sticky top-0 z-40 bg-stone-50/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-stone-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3 shrink-0">
-        <div class="w-21 h-9 rounded-xl bg-gradient-to-tr from-rose-500 via-amber-400 to-indigo-600 p-0.5 shadow-sm">
-          <div class="w-full h-full bg-white dark:bg-slate-900 rounded-[10px] flex items-center justify-center">
-            <span class="font-serif font-bold text-base bg-gradient-to-r from-rose-600 to-indigo-600 bg-clip-text text-transparent">ENG499</span>
+        <div class="px-2.5 h-9 rounded-xl bg-gradient-to-tr from-rose-500 via-amber-400 to-indigo-600 p-0.5 shadow-sm">
+          <div class="w-full h-full px-2 bg-white dark:bg-slate-900 rounded-[10px] flex items-center justify-center">
+            <span class="font-serif font-semibold text-xs tracking-widest bg-gradient-to-r from-rose-600 to-indigo-600 bg-clip-text text-transparent">ENG499</span>
           </div>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-serif font-bold text-lg tracking-tight">TREND COLOUR GUESSER</span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-stone-200/80 dark:bg-slate-800 text-stone-700 dark:text-stone-300">
-              PANTONE® STUDIO
-            </span>
-          </div>
-          <p class="text-[11px] text-stone-500 dark:text-stone-400 hidden lg:block">
-            Next-Year Fashion Color Forecaster &amp; TCX Code Matcher
-          </p>
-        </div>
+        <span class="font-serif font-semibold text-base sm:text-lg tracking-[0.14em] uppercase">TREND COLOUR GUESSER</span>
       </div>
 
       <!-- Center Navigation -->
@@ -121,15 +112,18 @@
         <a href="#forecastHub" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-slate-800 transition">
           Forecast &amp; Matcher
         </a>
+        <a href="#trendEvolutionSection" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-slate-800 transition">
+          2026 &rarr; 2027
+        </a>
         <a href="#visualStudioSection" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-slate-800 transition">
-          Visual Apparel Preview
+          Apparel Preview
         </a>
         <a href="#demographicPalettesSection" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-slate-800 transition">
-          Male / Female / Kids
+          Collections
         </a>
       </nav>
 
-      <!-- Right Controls: Code Switcher, API Key Button & Theme Toggle -->
+      <!-- Right Controls: Code Switcher & Theme Toggle -->
       <div class="flex items-center gap-2">
         <!-- Code System Display Switcher -->
         <div class="hidden sm:flex items-center bg-stone-200/70 dark:bg-slate-800/90 p-1 rounded-xl border border-stone-300/60 dark:border-slate-700">
@@ -139,7 +133,7 @@
             onclick="setPrimaryCodeMode('pantone')"
             class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-white dark:bg-slate-900 text-stone-900 dark:text-white shadow-sm transition"
           >
-            PANTONE TCX
+            PANTONE
           </button>
           <button
             id="modeHslBtn"
@@ -150,19 +144,6 @@
             HSL
           </button>
         </div>
-
-        <!-- Toggle API Key Drawer Button -->
-        <button
-          id="apiDrawerToggleBtn"
-          type="button"
-          onclick="toggleApiConfigDrawer()"
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-indigo-400 text-xs font-medium shadow-sm transition"
-          title="Configure optional Gemini API Key"
-        >
-          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="apiStatusLabel" class="font-mono text-[11px]">Built-In Mode</span>
-          <i data-lucide="key-round" class="w-3.5 h-3.5 text-stone-500"></i>
-        </button>
 
         <!-- Light / Dark Theme Toggle -->
         <button
@@ -177,49 +158,6 @@
         </button>
       </div>
     </div>
-
-    <!-- Collapsible API Key Configuration Drawer (No Code Editing Needed) -->
-    <div id="apiConfigDrawer" class="hidden border-t border-stone-200 dark:border-slate-800 bg-stone-100/90 dark:bg-slate-900/95">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div class="text-xs text-stone-600 dark:text-stone-300">
-          <strong class="text-stone-900 dark:text-white">Optional Gemini 2.5 Flash Key:</strong>
-          Paste your Google AI Studio key (<code class="font-mono text-[11px]">AQ...</code> or <code class="font-mono text-[11px]">AIza...</code>) to unlock live AI generation, or leave blank to use the built-in zero-error Pantone engine.
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="relative flex-1 sm:w-64">
-            <input
-              id="apiKeyInput"
-              type="password"
-              placeholder="Paste Gemini API Key..."
-              oninput="handleApiKeyInput()"
-              class="w-full rounded-xl bg-white dark:bg-slate-950 border border-stone-300 dark:border-slate-700 pl-3 pr-9 py-1.5 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-            <button
-              type="button"
-              onclick="toggleApiKeyVisibility()"
-              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
-              title="Show / Hide Key"
-            >
-              <i id="apiEyeIcon" data-lucide="eye" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-          <button
-            type="button"
-            onclick="applyApiKey()"
-            class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition"
-          >
-            Connect
-          </button>
-          <button
-            type="button"
-            onclick="clearApiKey()"
-            class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-rose-600 transition"
-          >
-            Clear
-          </button>
-        </div>
-      </div>
-    </div>
   </header>
 
   <!-- ==========================================================================
@@ -229,19 +167,11 @@
 
     <!-- HERO INTRO -->
     <section class="text-center max-w-3xl mx-auto mb-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-medium mb-4">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-        <span>Autonomous Fashion Color Intelligence &bull; Zero Image API Quota Errors</span>
-      </div>
-      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-white leading-tight mb-4">
-        Next-Year Pantone Forecasts &amp; Instant Color Code Matcher
+      <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-stone-900 dark:text-white leading-[1.15] mb-3">
+        2027 Published Pantone Palettes &amp; 2028 Trend Forecaster
       </h1>
-      <p class="text-stone-600 dark:text-stone-400 text-base sm:text-lg leading-relaxed">
-        No photo uploads required. Explore next year's predicted fashion palettes with
-        <strong class="text-stone-900 dark:text-stone-200">3 formal Pantone TCX &amp; HSL colors each</strong> for
-        <span class="underline decoration-indigo-400/70 decoration-2 underline-offset-4">Male Adults</span>,
-        <span class="underline decoration-rose-400/70 decoration-2 underline-offset-4">Female Adults</span>, and
-        <span class="underline decoration-amber-400/70 decoration-2 underline-offset-4">Kids</span>, visualized on woven textiles and garments.
+      <p class="text-stone-600 dark:text-stone-400 text-sm sm:text-base leading-relaxed">
+        Official 2027 Pantone® Color of the Year (<strong class="text-stone-900 dark:text-stone-200">PANTONE 14-4812 TCX Aqua Splash</strong>) and 3-color palettes for Male Adults, Female Adults, and Kids.
       </p>
     </section>
 
@@ -253,24 +183,9 @@
       <!-- Left Card (6 cols): Trend Forecast Controls -->
       <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-stone-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-7 flex flex-col justify-between space-y-5">
         <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-              <span>1. Next-Year Trend Engine</span>
-            </span>
-            <span id="engineModePill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-              Ready &bull; Instant Forecast
-            </span>
-          </div>
-
-          <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">
-              Configure Apparel Forecast Horizon
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
-              Select your target year, season cycle, and apparel direction to generate 3 tailored Pantone &amp; HSL colors for every age and gender group.
-            </p>
-          </div>
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-white">
+            Trend Forecast Settings
+          </h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <!-- Target Year -->
@@ -282,23 +197,23 @@
                 id="targetYearSelect"
                 class="w-full rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
-                <option value="2027" selected>2027 (Next Year)</option>
-                <option value="2028">2028 (Future Horizon)</option>
+                <option value="2027" selected>2027 (Published)</option>
+                <option value="2028">2028 (Forecast)</option>
               </select>
             </div>
 
             <!-- Season Cycle -->
             <div class="space-y-1.5">
               <label for="seasonSelect" class="block text-xs font-medium text-stone-600 dark:text-stone-400">
-                Season Cycle
+                Season
               </label>
               <select
                 id="seasonSelect"
                 class="w-full rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
-                <option value="Full Year / Cross-Season" selected>Full Year / Cross-Season</option>
-                <option value="Spring / Summer (SS)">Spring / Summer (SS)</option>
-                <option value="Autumn / Winter (AW)">Autumn / Winter (AW)</option>
+                <option value="Full Year / Cross-Season" selected>Full Year</option>
+                <option value="Spring / Summer (SS)">Spring / Summer</option>
+                <option value="Autumn / Winter (AW)">Autumn / Winter</option>
               </select>
             </div>
           </div>
@@ -306,21 +221,21 @@
           <!-- Market Direction -->
           <div class="space-y-1.5">
             <label for="marketFocusSelect" class="block text-xs font-medium text-stone-600 dark:text-stone-400">
-              Apparel Market Direction
+              Market Direction
             </label>
             <select
               id="marketFocusSelect"
               class="w-full rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
-              <option value="Global Ready-to-Wear & Contemporary Retail">Global Ready-to-Wear &amp; Contemporary Retail</option>
-              <option value="Luxury Runway & Editorial Couture">Luxury Runway &amp; Editorial Couture</option>
+              <option value="Global Ready-to-Wear & Contemporary Retail">Ready-to-Wear &amp; Retail</option>
+              <option value="Luxury Runway & Editorial Couture">Luxury Runway &amp; Couture</option>
               <option value="Streetwear, Denim & Activewear">Streetwear, Denim &amp; Activewear</option>
-              <option value="Eco-Conscious & Natural Dye Textiles">Eco-Conscious &amp; Natural Dye Textiles</option>
+              <option value="Eco-Conscious & Natural Dye Textiles">Eco-Conscious &amp; Natural Textiles</option>
             </select>
           </div>
         </div>
 
-        <div class="space-y-2 pt-2">
+        <div class="pt-2">
           <button
             id="analyzeBtn"
             type="button"
@@ -328,35 +243,17 @@
             class="w-full py-3.5 px-5 rounded-xl bg-stone-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
           >
             <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span id="analyzeBtnLabel">Generate Next-Year Pantone Forecast</span>
+            <span id="analyzeBtnLabel">Forecast Palette</span>
           </button>
-          <p class="text-[11px] text-center text-stone-500 dark:text-stone-400">
-            Uses Gemini 2.5 Flash when an API key is connected, or our built-in fashion forecasting matrix offline.
-          </p>
         </div>
       </div>
 
       <!-- Right Card (6 cols): Color Code -> Formal Pantone & HSL Matcher -->
       <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-stone-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-7 flex flex-col justify-between space-y-5">
         <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
-              <i data-lucide="pipette" class="w-3.5 h-3.5"></i>
-              <span>2. Color-to-Pantone Matcher</span>
-            </span>
-            <span class="text-[11px] font-mono text-stone-500 dark:text-stone-400">
-              HEX &bull; HSL &bull; RGB &rarr; TCX
-            </span>
-          </div>
-
-          <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">
-              Match Any Color Code to Pantone TCX
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
-              Type any HEX, HSL, or RGB value—or click the swatch picker—to match it to its closest formal Pantone code and HSL equivalent.
-            </p>
-          </div>
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-white">
+            Color Code to Pantone Matcher
+          </h2>
 
           <!-- Interactive Color Picker + Text Code Input -->
           <div class="flex items-stretch gap-2.5">
@@ -377,7 +274,7 @@
               id="colorCodeInput"
               type="text"
               value="#5D7089"
-              placeholder="e.g. #5D7089 or hsl(214, 19%, 45%) or rgb(93, 112, 137)"
+              placeholder="#5D7089 or hsl(214, 19%, 45%) or rgb(93, 112, 137)"
               oninput="matchColorToPantone()"
               class="flex-1 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-300 dark:border-slate-700 px-3.5 py-2.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
@@ -386,10 +283,10 @@
               type="button"
               onclick="verifyPantoneWithAI()"
               class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-stone-800 dark:text-stone-200 text-xs font-semibold border border-stone-200 dark:border-slate-700 transition shrink-0 flex items-center gap-1.5"
-              title="Verify exact TCX/TPG match with Gemini 2.5 Flash"
+              title="Verify match with AI"
             >
               <i data-lucide="wand-2" class="w-3.5 h-3.5 text-rose-500"></i>
-              <span class="hidden sm:inline">AI Verify</span>
+              <span class="hidden sm:inline">Verify</span>
             </button>
           </div>
 
@@ -398,24 +295,20 @@
             <div class="sm:col-span-4 flex h-24 rounded-xl overflow-hidden border border-stone-200 dark:border-slate-700 shadow-sm">
               <div
                 id="matcherInputSwatch"
-                class="w-1/2 h-full flex items-end p-1.5"
+                class="w-1/2 h-full"
                 style="background-color: #5D7089;"
-              >
-                <span class="px-1.5 py-0.5 rounded bg-black/50 text-white font-mono text-[9px]">INPUT</span>
-              </div>
+              ></div>
               <div
                 id="matcherPantoneSwatch"
-                class="w-1/2 h-full swatch-fabric-texture flex items-end justify-end p-1.5"
+                class="w-1/2 h-full swatch-fabric-texture"
                 style="background-color: #5D7089;"
-              >
-                <span class="px-1.5 py-0.5 rounded bg-white/95 text-stone-900 font-mono text-[9px] font-bold">TCX</span>
-              </div>
+              ></div>
             </div>
 
             <div class="sm:col-span-8 space-y-2">
               <div>
                 <span id="matcherSimilarityBadge" class="inline-block text-[10px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">
-                  100.0% Perceptual Match
+                  100.0% Match
                 </span>
                 <h3 id="matcherPantoneName" class="font-serif text-lg font-bold text-stone-900 dark:text-white leading-tight">
                   Coronado Blue
@@ -450,15 +343,10 @@
         </div>
 
         <!-- Closest Alternative Pantone Swatches -->
-        <div>
-          <p class="text-[11px] font-mono uppercase tracking-wider text-stone-400 mb-2">
-            Closest Alternative Pantone Swatches (Click to Copy)
-          </p>
-          <div id="matcherAlternativesRow" class="grid grid-cols-3 gap-2"></div>
-        </div>
+        <div id="matcherAlternativesRow" class="grid grid-cols-3 gap-2"></div>
       </div>
 
-      <!-- Subtle Status / Notice Banner (Only shown if user inputs invalid color or key issue) -->
+      <!-- Subtle Status / Notice Banner -->
       <div
         id="noticeBanner"
         class="hidden lg:col-span-12 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-3"
@@ -466,7 +354,7 @@
       >
         <i data-lucide="info" class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
         <div class="flex-1">
-          <p id="noticeTitle" class="font-semibold">Studio Notice</p>
+          <p id="noticeTitle" class="font-semibold">Notice</p>
           <p id="noticeText" class="text-xs mt-0.5 opacity-90"></p>
         </div>
         <button type="button" onclick="hideNotice()" class="text-amber-600 hover:text-amber-800">
@@ -480,17 +368,42 @@
          ======================================================================== -->
     <div id="resultsContainer" class="space-y-14">
 
+      <!-- 5.0 2026 CURRENT TRENDS -> NEXT-YEAR SHIFT -->
+      <section id="trendEvolutionSection" class="animate-fade-up bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="pb-4 mb-5 border-b border-stone-200 dark:border-slate-800">
+          <h2 class="font-serif text-2xl font-semibold tracking-tight text-stone-900 dark:text-white">
+            2026 Trends &rarr; <span id="evolutionTargetYearLabel">2027</span> Shift
+          </h2>
+        </div>
+
+        <!-- 3 Detected 2026 Present-Year Swatches -->
+        <div id="presentTrendsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5"></div>
+
+        <!-- Chromatic Shift Summary -->
+        <div class="rounded-2xl bg-stone-50 dark:bg-slate-950 border border-stone-200/90 dark:border-slate-800 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <i data-lucide="git-compare-arrows" class="w-5 h-5"></i>
+            </div>
+            <h3 id="evolutionPrincipleTitle" class="font-serif text-base font-bold text-stone-900 dark:text-white">
+              2026 Cloud Dancer Neutrality &rarr; 2027 Aqua Splash Rejuvenation
+            </h3>
+          </div>
+
+          <div class="lg:col-span-8">
+            <p id="evolutionLogicSummary" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              After 2026&rsquo;s serene Cloud Dancer (11-4201 TCX) and Mocha Mousse grounded global wardrobes, Pantone&rsquo;s official 2027 Color of the Year&mdash;PANTONE 14-4812 TCX Aqua Splash&mdash;introduces crisp, waterborne optimism balanced by Tarragon and Blue Indigo.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- 5A. MACRO COLOR OF THE YEAR HERO BANNER -->
       <section class="animate-fade-up">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">
-              Headline Prediction
-            </span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">
-              <span id="resultYearHeading">2027</span> Macro Pantone Color of the Year
-            </h2>
-          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight">
+            <span id="resultYearHeading">2027</span> Pantone Color of the Year
+          </h2>
 
           <!-- Mobile Code System Toggle -->
           <div class="flex sm:hidden items-center bg-stone-200/70 dark:bg-slate-800 p-1 rounded-xl">
@@ -516,48 +429,35 @@
           <div
             id="macroSwatchBlock"
             class="lg:col-span-5 min-h-[240px] sm:min-h-[290px] swatch-fabric-texture p-6 sm:p-8 flex flex-col justify-between relative transition-colors"
-            style="background-color: #576664;"
+            style="background-color: #85CED1;"
           >
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-white/95 text-stone-900 shadow-sm">
-                PANTONE® INSTITUTE FORECAST
-              </span>
+            <div class="flex items-center justify-end">
               <button
                 id="copyMacroHexBtn"
                 type="button"
-                class="px-2.5 py-1 rounded-lg text-xs font-mono bg-black/30 hover:bg-black/45 text-white backdrop-blur-sm transition flex items-center gap-1.5"
+                class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-950/65 hover:bg-slate-950/80 text-white backdrop-blur-sm transition flex items-center gap-1.5"
                 title="Copy HEX"
               >
-                <span id="macroHexBadge">#576664</span>
+                <span id="macroHexBadge">#85CED1</span>
                 <i data-lucide="copy" class="w-3 h-3"></i>
               </button>
             </div>
 
             <div class="bg-white/95 dark:bg-slate-950/90 backdrop-blur-md rounded-2xl p-4 shadow-sm border border-white/40 dark:border-slate-800">
-              <p id="macroPantoneCode" class="font-mono text-xs font-bold tracking-wider text-indigo-600 dark:text-indigo-400 uppercase">
-                PANTONE 18-5616 TCX
+              <p id="macroPantoneCode" class="font-mono text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
+                PANTONE 14-4812 TCX
               </p>
               <h3 id="macroPantoneName" class="font-serif text-2xl font-bold text-stone-900 dark:text-white mt-0.5">
-                Balsam Mineral
+                Aqua Splash
               </h3>
             </div>
           </div>
 
           <!-- Macro Details -->
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h4 class="text-xs font-mono uppercase tracking-wider text-stone-400">
-                  Trend Evolution &amp; Chromatic Thesis
-                </h4>
-                <span id="forecastContextBadge" class="text-[11px] font-mono text-stone-500 dark:text-stone-400">
-                  Full Year &bull; Global Ready-to-Wear
-                </span>
-              </div>
-              <p id="macroRationale" class="text-stone-700 dark:text-stone-300 text-sm sm:text-base leading-relaxed">
-                Synthesizing global runway collections and material research reveals a decisive shift toward restorative mineral-infused greens that bridge utilitarian durability with serene modern luxury.
-              </p>
-            </div>
+            <p id="macroRationale" class="text-stone-700 dark:text-stone-300 text-sm sm:text-base leading-relaxed">
+              Officially published by the Pantone Color Institute for 2027, PANTONE 14-4812 TCX Aqua Splash is a refreshing, waterborne blue-green hue that revives and rejuvenates&mdash;marking a crisp aquatic departure from 2026&rsquo;s Cloud Dancer white.
+            </p>
 
             <!-- Copyable Formal Pantone + HSL Chips -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -567,9 +467,9 @@
                 class="flex items-center justify-between p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 hover:border-indigo-400 transition text-left group"
               >
                 <div>
-                  <span class="block text-[11px] font-medium text-stone-500 dark:text-stone-400">Formal Pantone Code</span>
+                  <span class="block text-[11px] font-medium text-stone-500 dark:text-stone-400">Pantone Code</span>
                   <span id="macroPantoneField" class="font-mono text-sm font-semibold text-stone-900 dark:text-white">
-                    PANTONE 18-5616 TCX
+                    PANTONE 14-4812 TCX
                   </span>
                 </div>
                 <i data-lucide="copy" class="w-4 h-4 text-stone-400 group-hover:text-indigo-500"></i>
@@ -581,9 +481,9 @@
                 class="flex items-center justify-between p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 hover:border-indigo-400 transition text-left group"
               >
                 <div>
-                  <span class="block text-[11px] font-medium text-stone-500 dark:text-stone-400">HSL Color Value</span>
+                  <span class="block text-[11px] font-medium text-stone-500 dark:text-stone-400">HSL</span>
                   <span id="macroHslField" class="font-mono text-sm font-semibold text-stone-900 dark:text-white">
-                    hsl(172, 8%, 37%)
+                    hsl(182, 45%, 67%)
                   </span>
                 </div>
                 <i data-lucide="copy" class="w-4 h-4 text-stone-400 group-hover:text-indigo-500"></i>
@@ -593,21 +493,12 @@
         </div>
       </section>
 
-      <!-- 5B. INSTANT VISUAL APPAREL & WOVEN TEXTILE STUDIO (100% EXACT COLOR RENDERING) -->
+      <!-- 5B. VISUAL APPAREL & WOVEN TEXTILE PREVIEW -->
       <section id="visualStudioSection" class="animate-fade-up bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          <div>
-            <div class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-1">
-              <i data-lucide="shirt" class="w-3.5 h-3.5"></i>
-              <span>Exact-Pigment Apparel &amp; Textile Visualizer</span>
-            </div>
-            <h2 class="font-serif text-2xl font-bold">
-              Visualized Garment Silhouettes &amp; Woven Dye Chips
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
-              Rendered directly in exact mathematical HSL &amp; Pantone TCX pigments—instant preview with zero quota limits.
-            </p>
-          </div>
+          <h2 class="font-serif text-2xl font-semibold tracking-tight">
+            Garment &amp; Fabric Preview
+          </h2>
 
           <!-- Category Preview Switcher + Export PNG Button -->
           <div class="flex flex-wrap items-center gap-2">
@@ -617,7 +508,7 @@
               id="visBtn-overall"
               class="vis-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white dark:bg-indigo-600 transition shadow-sm"
             >
-              Macro Lookbook
+              Overview
             </button>
             <button
               type="button"
@@ -647,10 +538,10 @@
               type="button"
               onclick="downloadCurrentSwatchBoard()"
               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition"
-              title="Download high-resolution PNG palette board"
+              title="Download PNG palette board"
             >
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Export Board</span>
+              <span>Export PNG</span>
             </button>
           </div>
         </div>
@@ -665,67 +556,37 @@
       <!-- 5C. DEMOGRAPHIC SECTIONS: 3 COLORS EACH FOR MALE, FEMALE, AND KIDS -->
       <div id="demographicPalettesSection" class="space-y-12">
 
-        <!-- SECTION 1: MALE ADULTS (3 COLORS) -->
+        <!-- SECTION 1: MALE ADULTS -->
         <section class="animate-fade-up">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-stone-200 dark:border-slate-800">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center font-serif font-bold text-lg">
-                M
-              </div>
-              <div>
-                <h2 class="font-serif text-2xl font-bold">Male Adults Collection</h2>
-                <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
-                  3 forecasted menswear tones for tailoring, outerwear, and everyday essentials
-                </p>
-              </div>
+          <div class="flex items-center gap-3 pb-4 mb-6 border-b border-stone-200 dark:border-slate-800">
+            <div class="w-10 h-10 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center font-serif font-semibold text-base">
+              M
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-mono bg-stone-200/70 dark:bg-slate-800 text-stone-700 dark:text-stone-300">
-              3 PANTONE SWATCHES
-            </span>
+            <h2 class="font-serif text-2xl font-semibold tracking-tight">Male Adults</h2>
           </div>
 
           <div id="maleAdultsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </section>
 
-        <!-- SECTION 2: FEMALE ADULTS (3 COLORS) -->
+        <!-- SECTION 2: FEMALE ADULTS -->
         <section class="animate-fade-up">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-stone-200 dark:border-slate-800">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-serif font-bold text-lg">
-                F
-              </div>
-              <div>
-                <h2 class="font-serif text-2xl font-bold">Female Adults Collection</h2>
-                <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
-                  3 forecasted womenswear shades for silhouettes, knitwear, and statement pieces
-                </p>
-              </div>
+          <div class="flex items-center gap-3 pb-4 mb-6 border-b border-stone-200 dark:border-slate-800">
+            <div class="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-serif font-semibold text-base">
+              F
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-mono bg-stone-200/70 dark:bg-slate-800 text-stone-700 dark:text-stone-300">
-              3 PANTONE SWATCHES
-            </span>
+            <h2 class="font-serif text-2xl font-semibold tracking-tight">Female Adults</h2>
           </div>
 
           <div id="femaleAdultsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </section>
 
-        <!-- SECTION 3: KIDS (3 COLORS) -->
+        <!-- SECTION 3: KIDS -->
         <section class="animate-fade-up">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-stone-200 dark:border-slate-800">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-serif font-bold text-lg">
-                K
-              </div>
-              <div>
-                <h2 class="font-serif text-2xl font-bold">Kids &amp; Youth Collection</h2>
-                <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
-                  3 forecasted childrenswear pigments balancing joyful energy with durable practicality
-                </p>
-              </div>
+          <div class="flex items-center gap-3 pb-4 mb-6 border-b border-stone-200 dark:border-slate-800">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-serif font-semibold text-base">
+              K
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-mono bg-stone-200/70 dark:bg-slate-800 text-stone-700 dark:text-stone-300">
-              3 PANTONE SWATCHES
-            </span>
+            <h2 class="font-serif text-2xl font-semibold tracking-tight">Kids</h2>
           </div>
 
           <div id="kidsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -741,7 +602,7 @@
   <footer class="border-t border-stone-200 dark:border-slate-800 mt-16 py-8 text-center text-xs text-stone-500 dark:text-stone-400">
     <div class="max-w-7xl mx-auto px-4">
       <p>
-        TREND COLOUR GUESSER Trend Studio &bull; Pantone® Fashion, Home + Interiors (TCX/TPG) &amp; HSL Color Forecasting System.
+        TREND COLOUR GUESSER &bull; Pantone® TCX &amp; HSL Fashion Color Forecasting
       </p>
     </div>
   </footer>
@@ -758,11 +619,15 @@
   </div>
 
   <!-- ==========================================================================
-       8. APPLICATION LOGIC (GEMINI 2.5 FLASH + OFFLINE FALLBACK + PANTONE MATCHER)
+       8. APPLICATION LOGIC (GEMINI 3.5 FLASH-LITE + 2027 PANTONE CATALOG)
        ========================================================================== -->
   <script>
     // Optional default key (leave empty to paste via the header key bar or run in Built-In Mode)
     const DEFAULT_GEMINI_API_KEY = "";
+    const STORAGE_KEY_NAME = "tcg_gemini_api_key";
+    // Updated December 2026 Gemini API endpoint (replaces deprecated gemini-2.5-flash)
+    const GEMINI_MODEL_ID = "gemini-3.5-flash-lite";
+    const GEMINI_API_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_ID}:generateContent`;
 
     // Application In-Memory State
     const state = {
@@ -772,19 +637,67 @@
       forecastData: null,
     };
 
+    // Cached 2026 Present-Year Baseline for the Evolution Bridge (0 API quota used)
+    const DEFAULT_2026_TREND_BASELINE = {
+      dominantColors: [
+        {
+          pantoneCode: 'PANTONE 11-4201 TCX',
+          pantoneName: 'Cloud Dancer',
+          hex: '#F0EEE9',
+          hsl: 'hsl(43, 18%, 93%)',
+          role: '2026 Pantone Color of the Year',
+        },
+        {
+          pantoneCode: 'PANTONE 17-1230 TCX',
+          pantoneName: 'Mocha Mousse',
+          hex: '#A47864',
+          hsl: 'hsl(19, 26%, 52%)',
+          role: '2026 Core Outerwear & Leather Anchor',
+        },
+        {
+          pantoneCode: 'PANTONE 15-3919 TCX',
+          pantoneName: 'Serenity Mist',
+          hex: '#91A8D0',
+          hsl: 'hsl(218, 40%, 69%)',
+          role: '2026 Trans-Seasonal Shirting Blue',
+        },
+      ],
+    };
+
     // Initialize UI on page load
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       setupThemeToggle();
-      updateApiKeyStatusUI();
+      const savedKey = localStorage.getItem(STORAGE_KEY_NAME);
+      if (savedKey) {
+        state.apiKey = savedKey;
+      }
       matchColorToPantone();
       applyBuiltInForecast('2027', 'Full Year / Cross-Season', 'Global Ready-to-Wear & Contemporary Retail');
     });
 
     /* --------------------------------------------------------------------------
-       A. CURATED PANTONE TCX/TPG CATALOG (60+ AUTHENTIC TEXTILE STANDARDS)
+       A. CURATED PANTONE TCX/TPG CATALOG (INCLUDING 2027 PUBLISHED STANDARDS)
        -------------------------------------------------------------------------- */
     const PANTONE_TCX_LIBRARY = [
+      // Official 2027 Pantone Color of the Year & NYFW Spring/Summer 2027 Report
+      { code: 'PANTONE 14-4812 TCX', name: 'Aqua Splash (2027 COTY)', hex: '#85CED1' },
+      { code: 'PANTONE 15-5516 TCX', name: 'Waterfall', hex: '#4AB3B5' },
+      { code: 'PANTONE 19-4150 TCX', name: 'Princess Blue', hex: '#00539C' },
+      { code: 'PANTONE 18-1762 TCX', name: 'Hibiscus', hex: '#C82D4B' },
+      { code: 'PANTONE 12-0717 TCX', name: 'Anise Flower', hex: '#EFE6B8' },
+      { code: 'PANTONE 16-1440 TCX', name: 'Langoustino', hex: '#E87A5D' },
+      { code: 'PANTONE 19-1557 TCX', name: 'Chili Pepper', hex: '#9B1B30' },
+      { code: 'PANTONE 15-1910 TCX', name: 'Rosy Future', hex: '#F19CB2' },
+      { code: 'PANTONE 16-1460 TCX', name: 'Dragon Fire', hex: '#F26627' },
+      { code: 'PANTONE 12-0435 TCX', name: 'Daiquiri Green', hex: '#C5E17A' },
+      { code: 'PANTONE 15-3615 TCX', name: 'Lavender Oil', hex: '#B4A4C8' },
+      { code: 'PANTONE 11-0105 TCX', name: 'Antique White', hex: '#EDE6D6' },
+      { code: 'PANTONE 15-0326 TCX', name: 'Tarragon', hex: '#8E9B77' },
+      { code: 'PANTONE 16-0954 TCX', name: 'Arrowwood', hex: '#C6923A' },
+      { code: 'PANTONE 19-3928 TCX', name: 'Blue Indigo', hex: '#2D3856' },
+      { code: 'PANTONE 16-2901 TCX', name: 'Dolphin', hex: '#8A8D8F' },
+      // Core Pantone Fashion, Home + Interiors (TCX) Standards
       { code: 'PANTONE 11-0601 TCX', name: 'Bright White', hex: '#F4F5F0' },
       { code: 'PANTONE 11-4201 TCX', name: 'Cloud Dancer', hex: '#F0EEE9' },
       { code: 'PANTONE 12-0713 TCX', name: 'Buttercream', hex: '#EFE0CD' },
@@ -795,110 +708,63 @@
       { code: 'PANTONE 14-1318 TCX', name: 'Dusty Pink', hex: '#DEAA9B' },
       { code: 'PANTONE 14-4202 TCX', name: 'Harbor Mist', hex: '#AFB1B4' },
       { code: 'PANTONE 14-4811 TCX', name: 'Aqua Sky', hex: '#7BC4C4' },
-      { code: 'PANTONE 14-0116 TCX', name: 'Meadow Mist', hex: '#DCE3C7' },
       { code: 'PANTONE 15-0343 TCX', name: 'Greenery', hex: '#88B04B' },
       { code: 'PANTONE 15-1247 TCX', name: 'Tangerine', hex: '#F88F58' },
       { code: 'PANTONE 15-3919 TCX', name: 'Serenity', hex: '#91A8D0' },
       { code: 'PANTONE 15-4020 TCX', name: 'Cerulean', hex: '#9BB7D4' },
       { code: 'PANTONE 15-5217 TCX', name: 'Blue Turquoise', hex: '#53B0AE' },
-      { code: 'PANTONE 15-6432 TCX', name: 'Absinthe Green', hex: '#76B583' },
       { code: 'PANTONE 16-0928 TCX', name: 'Warm Taupe', hex: '#AF9483' },
       { code: 'PANTONE 16-1346 TCX', name: 'Autumn Sunset', hex: '#F38554' },
       { code: 'PANTONE 16-1546 TCX', name: 'Living Coral', hex: '#FF6F61' },
-      { code: 'PANTONE 16-3802 TCX', name: 'Ash', hex: '#A09998' },
-      { code: 'PANTONE 16-4120 TCX', name: 'Dusk Blue', hex: '#7BA0C0' },
       { code: 'PANTONE 16-5815 TCX', name: 'Jadeite', hex: '#5DB996' },
-      { code: 'PANTONE 16-0220 TCX', name: 'Willow', hex: '#9A8B4F' },
       { code: 'PANTONE 17-1230 TCX', name: 'Mocha Mousse', hex: '#A47864' },
       { code: 'PANTONE 17-1463 TCX', name: 'Tangerine Tango', hex: '#DD4124' },
-      { code: 'PANTONE 17-1544 TCX', name: 'Burnt Sienna', hex: '#C65D52' },
       { code: 'PANTONE 17-3938 TCX', name: 'Very Peri', hex: '#6667AB' },
       { code: 'PANTONE 17-4021 TCX', name: 'Coronado Blue', hex: '#5D7089' },
       { code: 'PANTONE 17-4123 TCX', name: 'Niagara', hex: '#5487A4' },
       { code: 'PANTONE 17-5104 TCX', name: 'Ultimate Gray', hex: '#939597' },
       { code: 'PANTONE 17-5641 TCX', name: 'Emerald', hex: '#009B77' },
-      { code: 'PANTONE 17-0535 TCX', name: 'Green Moss', hex: '#857946' },
       { code: 'PANTONE 18-0135 TCX', name: 'Treetop', hex: '#476A30' },
       { code: 'PANTONE 18-0935 TCX', name: 'Buckthorn Brown', hex: '#A76F1F' },
       { code: 'PANTONE 18-1438 TCX', name: 'Marsala', hex: '#955251' },
       { code: 'PANTONE 18-1652 TCX', name: 'Rio Red', hex: '#8A2232' },
       { code: 'PANTONE 18-1750 TCX', name: 'Viva Magenta', hex: '#BB2649' },
-      { code: 'PANTONE 18-3224 TCX', name: 'Radiant Orchid', hex: '#B565A7' },
       { code: 'PANTONE 18-3838 TCX', name: 'Ultra Violet', hex: '#5F4B8B' },
-      { code: 'PANTONE 18-4043 TCX', name: 'Palace Blue', hex: '#346CB0' },
-      { code: 'PANTONE 18-4214 TCX', name: 'Slate Gray', hex: '#56646E' },
       { code: 'PANTONE 18-5616 TCX', name: 'Balsam Green', hex: '#576664' },
-      { code: 'PANTONE 18-6024 TCX', name: 'Amazon', hex: '#1F7349' },
       { code: 'PANTONE 19-0303 TCX', name: 'Jet Black', hex: '#2D2C2F' },
       { code: 'PANTONE 19-1220 TCX', name: 'Potting Soil', hex: '#54392D' },
-      { code: 'PANTONE 19-1536 TCX', name: 'Red Pear', hex: '#7F4145' },
-      { code: 'PANTONE 19-3832 TCX', name: 'Nightshadow Blue', hex: '#3E425B' },
       { code: 'PANTONE 19-4024 TCX', name: 'Dress Blues', hex: '#2A3244' },
       { code: 'PANTONE 19-4052 TCX', name: 'Classic Blue', hex: '#0F4C81' },
-      { code: 'PANTONE 19-4150 TCX', name: 'Princess Blue', hex: '#00539C' },
       { code: 'PANTONE 19-4914 TCX', name: 'Deep Teal', hex: '#18454B' },
-      { code: 'PANTONE 19-5420 TCX', name: 'Bistro Green', hex: '#395551' },
       { code: 'PANTONE 19-0419 TCX', name: 'Rifle Green', hex: '#414832' },
     ];
 
     /* --------------------------------------------------------------------------
-       B. API KEY DRAWER & HEADER STATUS CONTROLS
+       B. DEACTIVATED FRONTEND API DRAWER CONTROLS (BACKEND CONFIG PRESERVED)
        -------------------------------------------------------------------------- */
     function toggleApiConfigDrawer() {
-      const drawer = document.getElementById('apiConfigDrawer');
-      drawer.classList.toggle('hidden');
+      // Deactivated on the frontend
+      return false;
     }
 
     function toggleApiKeyVisibility() {
-      const input = document.getElementById('apiKeyInput');
-      const icon = document.getElementById('apiEyeIcon');
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.setAttribute('data-lucide', 'eye-off');
-      } else {
-        input.type = 'password';
-        icon.setAttribute('data-lucide', 'eye');
-      }
-      lucide.createIcons();
+      return false;
     }
 
     function handleApiKeyInput() {
-      state.apiKey = document.getElementById('apiKeyInput').value.trim();
-      updateApiKeyStatusUI();
+      return false;
     }
 
     function applyApiKey() {
-      state.apiKey = document.getElementById('apiKeyInput').value.trim();
-      updateApiKeyStatusUI();
-      if (state.apiKey) {
-        showToast('Gemini 2.5 Flash API key connected!');
-        document.getElementById('apiConfigDrawer').classList.add('hidden');
-      } else {
-        showToast('Switched to Built-In Studio Engine');
-      }
+      return false;
     }
 
     function clearApiKey() {
-      document.getElementById('apiKeyInput').value = '';
-      state.apiKey = '';
-      updateApiKeyStatusUI();
-      showToast('API key cleared — Built-In Mode active');
+      return false;
     }
 
     function updateApiKeyStatusUI() {
-      const dot = document.getElementById('apiStatusDot');
-      const label = document.getElementById('apiStatusLabel');
-      const enginePill = document.getElementById('engineModePill');
-
-      if (state.apiKey && state.apiKey.length > 10) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        label.textContent = 'Gemini 2.5 Ready';
-        enginePill.textContent = 'Live Gemini 2.5 Flash Active';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-        label.textContent = 'Built-In Mode';
-        enginePill.textContent = 'Built-In Trend Engine Active';
-      }
+      return false;
     }
 
     /* --------------------------------------------------------------------------
@@ -969,280 +835,382 @@
     }
 
     /* --------------------------------------------------------------------------
-       D. BUILT-IN SEASONAL & MARKET FORECAST MATRIX (ZERO-ERROR LOCAL ENGINE)
+       D. PUBLISHED 2027 PANTONE PALETTES & 2028 NEXT-YEAR FORECAST MATRIX
        -------------------------------------------------------------------------- */
     function buildCuratedForecast(targetYear, seasonCycle, marketFocus) {
+      const is2028 = targetYear === '2028';
       const isSS = seasonCycle.includes('Spring');
       const isAW = seasonCycle.includes('Autumn');
       const isLuxury = marketFocus.includes('Luxury');
       const isStreet = marketFocus.includes('Streetwear');
       const isEco = marketFocus.includes('Eco-Conscious');
 
-      if (isSS) {
+      // 2028 Next-Year Forecast (Evolving forward from 2027's Aqua Splash)
+      if (is2028) {
         return {
+          evolutionRuleTitle: '2026 Cloud Dancer & 2027 Aqua Splash → 2028 Mineral Equilibrium',
+          evolutionExplanation: `Following 2026's quiet Cloud Dancer white and 2027's luminous Aqua Splash, ${targetYear} (${seasonCycle} • ${marketFocus}) deepens aquatic brightness into grounded mineral-botanical greens and deep fjord teals.`,
           macroColor: {
-            pantoneCode: 'PANTONE 14-4811 TCX',
-            pantoneName: 'Aqua Sky Mineral',
-            hex: '#7BC4C4',
-            hsl: 'hsl(180, 38%, 63%)',
-            rationale: `For ${targetYear} Spring/Summer (${marketFocus}), sun-washed oceanic aquas lead seasonal color direction—offering refreshing clarity across lightweight cottons, resort linens, and breathable knits.`,
+            pantoneCode: isEco ? 'PANTONE 18-0135 TCX' : 'PANTONE 18-5616 TCX',
+            pantoneName: isEco ? 'Treetop Botanical' : 'Balsam Mineral',
+            hex: isEco ? '#476A30' : '#576664',
+            hsl: isEco ? 'hsl(96, 38%, 30%)' : 'hsl(172, 8%, 37%)',
+            rationale: `Forecasting beyond 2027's bright Aqua Splash (14-4812 TCX), ${targetYear} (${seasonCycle} • ${marketFocus}) deepens aquatic brightness into grounded mineral-botanical greens—balancing digital clarity with tactile natural fibers.`,
           },
           maleAdults: [
             {
-              pantoneCode: 'PANTONE 17-4021 TCX',
-              pantoneName: 'Coronado Blue',
-              hex: '#5D7089',
-              hsl: 'hsl(214, 19%, 45%)',
-              garmentUse: 'Unstructured linen blazers, chambray shirts, and tailored chinos',
-              trendInsight: 'Modernizes warm-weather menswear tailoring with a sun-faded coastal slate.',
-            },
-            {
-              pantoneCode: 'PANTONE 12-0713 TCX',
-              pantoneName: 'Buttercream Sand',
-              hex: '#EFE0CD',
-              hsl: 'hsl(34, 52%, 87%)',
-              garmentUse: 'Open-weave polo knits, relaxed pleated trousers, and canvas sneakers',
-              trendInsight: 'Replaces stark optic white with warmer, natural-fiber luminosity.',
-            },
-            {
-              pantoneCode: 'PANTONE 15-0343 TCX',
-              pantoneName: 'Botanical Greenery',
-              hex: '#88B04B',
-              hsl: 'hsl(84, 40%, 49%)',
-              garmentUse: 'Nylon windbreakers, utility shorts, and graphic jersey accents',
-              trendInsight: 'Brings outdoor vitality into contemporary Spring/Summer menswear.',
-            },
-          ],
-          femaleAdults: [
-            {
-              pantoneCode: 'PANTONE 13-1023 TCX',
-              pantoneName: 'Peach Fuzz Nectar',
-              hex: '#FFBE98',
-              hsl: 'hsl(22, 100%, 80%)',
-              garmentUse: 'Bias-cut satin slip dresses, sheer chiffon blouses, and lightweight cardigans',
-              trendInsight: 'Tactile warmth flatters sun-lit skin tones across resort and occasionwear.',
-            },
-            {
-              pantoneCode: 'PANTONE 15-3919 TCX',
-              pantoneName: 'Serenity Mist',
-              hex: '#91A8D0',
-              hsl: 'hsl(218, 40%, 69%)',
-              garmentUse: 'Crisp poplin shirtdresses, fluid wide-leg suiting, and leather handbags',
-              trendInsight: 'Establishes effortless calm in daytime Spring/Summer womenswear.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-1546 TCX',
-              pantoneName: 'Living Coral Glow',
-              hex: '#FF6F61',
-              hsl: 'hsl(5, 100%, 69%)',
-              garmentUse: 'Swimwear capsules, sculptural knit tops, and statement sandals',
-              trendInsight: 'High-energy warm accent anchoring summer occasion collections.',
-            },
-          ],
-          kids: [
-            {
-              pantoneCode: 'PANTONE 13-0647 TCX',
-              pantoneName: 'Solaris Yellow',
-              hex: '#F5DF4D',
-              hsl: 'hsl(52, 89%, 63%)',
-              garmentUse: 'Organic cotton sunhats, jersey tees, and lightweight raincoats',
-              trendInsight: 'Joyful, high-visibility optimism tailored for active warm-weather play.',
-            },
-            {
-              pantoneCode: 'PANTONE 15-5217 TCX',
-              pantoneName: 'Lagoon Turquoise',
-              hex: '#53B0AE',
-              hsl: 'hsl(179, 37%, 51%)',
-              garmentUse: 'Terrycloth beach sets, rashguards, and breathable canvas shoes',
-              trendInsight: 'Gender-neutral aquatic hue inspired by coastal discovery.',
-            },
-            {
-              pantoneCode: 'PANTONE 14-1318 TCX',
-              pantoneName: 'Blossom Pink',
-              hex: '#DEAA9B',
-              hsl: 'hsl(14, 50%, 74%)',
-              garmentUse: 'Muslin rompers, ribbed leggings, and embroidered denim jackets',
-              trendInsight: 'Softened earthy blush replaces neon pinks in modern kidswear.',
-            },
-          ],
-        };
-      }
-
-      if (isAW || isLuxury) {
-        return {
-          macroColor: {
-            pantoneCode: 'PANTONE 18-1438 TCX',
-            pantoneName: 'Marsala Bordeaux',
-            hex: '#955251',
-            hsl: 'hsl(1, 30%, 45%)',
-            rationale: `For ${targetYear} ${seasonCycle} (${marketFocus}), rich wine-infused earth tones anchor luxury outerwear and tactile knitwear—blending heritage sophistication with grounded warmth.`,
-          },
-          maleAdults: [
-            {
-              pantoneCode: 'PANTONE 19-4024 TCX',
-              pantoneName: 'Dress Blues Obsidian',
-              hex: '#2A3244',
-              hsl: 'hsl(222, 24%, 22%)',
-              garmentUse: 'Double-breasted wool overcoats, selvedge denim, and merino turtlenecks',
-              trendInsight: 'Deep ink-navy serves as the cornerstone of architectural menswear.',
-            },
-            {
-              pantoneCode: 'PANTONE 17-1230 TCX',
-              pantoneName: 'Mocha Mousse',
-              hex: '#A47864',
-              hsl: 'hsl(19, 26%, 52%)',
-              garmentUse: 'Suede overshirts, brushed flannel trousers, and heritage leather boots',
-              trendInsight: 'Warm roasted neutral elevates tonal Autumn/Winter layering.',
-            },
-            {
-              pantoneCode: 'PANTONE 19-0419 TCX',
-              pantoneName: 'Rifle Forest Green',
-              hex: '#414832',
-              hsl: 'hsl(79, 18%, 24%)',
-              garmentUse: 'Waxed field jackets, heavy-gauge fisherman knits, and cargo tailoring',
-              trendInsight: 'Utilitarian woodland olive remains essential across cold-weather collections.',
-            },
-          ],
-          femaleAdults: [
-            {
-              pantoneCode: 'PANTONE 18-1652 TCX',
-              pantoneName: 'Rio Crimson Wine',
-              hex: '#8A2232',
-              hsl: 'hsl(351, 60%, 34%)',
-              garmentUse: 'Velvet evening tailoring, silk midi skirts, and structured leather bags',
-              trendInsight: 'Opulent deep berry leads womenswear luxury statement dressing.',
+              pantoneCode: 'PANTONE 19-4914 TCX',
+              pantoneName: 'Deep Fjord Teal',
+              hex: '#18454B',
+              hsl: 'hsl(187, 52%, 19%)',
+              garmentUse: 'Structured wool overcoats, technical field jackets, and selvedge denim',
+              trendInsight: 'Evolves 2027 aquatic blues into deeper architectural menswear tailoring.',
             },
             {
               pantoneCode: 'PANTONE 16-0928 TCX',
-              pantoneName: 'Warm Cashmere Taupe',
+              pantoneName: 'Warm Limestone',
               hex: '#AF9483',
               hsl: 'hsl(23, 21%, 60%)',
-              garmentUse: 'Belted cashmere wrap coats, ribbed knit columns, and soft tailoring',
-              trendInsight: 'Quiet-luxury neutral balances saturated jewel and wine tones.',
+              garmentUse: 'Brushed cotton overshirts, relaxed linen trousers, and suede loafers',
+              trendInsight: 'Anchors quiet-luxury neutral layering across trans-seasonal wardrobes.',
             },
             {
-              pantoneCode: 'PANTONE 18-3838 TCX',
-              pantoneName: 'Ultra Violet Dusk',
-              hex: '#5F4B8B',
-              hsl: 'hsl(259, 30%, 42%)',
-              garmentUse: 'Draped jersey gowns, mohair sweaters, and statement outerwear',
-              trendInsight: 'Introduces nocturnal mystery to cold-weather womenswear palettes.',
+              pantoneCode: 'PANTONE 18-0935 TCX',
+              pantoneName: 'Buckthorn Ochre',
+              hex: '#A76F1F',
+              hsl: 'hsl(35, 69%, 39%)',
+              garmentUse: 'Ribbed merino knitwear, utility workwear accents, and leather goods',
+              trendInsight: 'Injects heritage warmth into utilitarian menswear silhouettes.',
+            },
+          ],
+          femaleAdults: [
+            {
+              pantoneCode: 'PANTONE 18-1750 TCX',
+              pantoneName: 'Velvet Crimson',
+              hex: '#BB2649',
+              hsl: 'hsl(346, 66%, 44%)',
+              garmentUse: 'Draped silk eveningwear, sculptural blazers, and statement knit sets',
+              trendInsight: 'Deepens 2027 Hibiscus red into an opulent 2028 evening focal point.',
+            },
+            {
+              pantoneCode: 'PANTONE 13-4405 TCX',
+              pantoneName: 'Glacier Skyway',
+              hex: '#ADBED3',
+              hsl: 'hsl(213, 30%, 75%)',
+              garmentUse: 'Crisp poplin shirting, sheer organza overlays, and fluid suiting',
+              trendInsight: 'Provides an airy, silver-blue counterbalance to grounded earth tones.',
+            },
+            {
+              pantoneCode: 'PANTONE 19-1220 TCX',
+              pantoneName: 'Roasted Espresso',
+              hex: '#54392D',
+              hsl: 'hsl(18, 30%, 25%)',
+              garmentUse: 'Monochrome leather trench coats, cashmere columns, and woven bags',
+              trendInsight: 'Grounds 2028 outerwear as a rich dark-brown alternative to black.',
             },
           ],
           kids: [
             {
-              pantoneCode: 'PANTONE 16-1346 TCX',
-              pantoneName: 'Autumn Sunset',
-              hex: '#F38554',
-              hsl: 'hsl(18, 87%, 64%)',
-              garmentUse: 'Quilted puffer jackets, fleece pullovers, and knit beanies',
-              trendInsight: 'Warm terracotta-orange keeps winter kidswear vibrant and visible.',
+              pantoneCode: 'PANTONE 15-1247 TCX',
+              pantoneName: 'Sunburst Tangerine',
+              hex: '#F88F58',
+              hsl: 'hsl(21, 92%, 66%)',
+              garmentUse: 'Organic fleece hoodies, waterproof rain shells, and activewear sets',
+              trendInsight: 'Carries forward 2027 Dragon Fire citrus energy in softer everyday fleece.',
             },
             {
-              pantoneCode: 'PANTONE 17-4123 TCX',
-              pantoneName: 'Niagara Denim Blue',
-              hex: '#5487A4',
-              hsl: 'hsl(202, 32%, 49%)',
-              garmentUse: 'Stretch corduroy dungarees, brushed flannel shirts, and parkas',
-              trendInsight: 'Durable, comforting mid-blue engineered for everyday schoolwear.',
+              pantoneCode: 'PANTONE 16-5815 TCX',
+              pantoneName: 'Sprout Jadeite',
+              hex: '#5DB996',
+              hsl: 'hsl(157, 39%, 55%)',
+              garmentUse: 'Stretch corduroy dungarees, striped jersey tees, and sneakers',
+              trendInsight: 'Gender-neutral botanical green bridging playfulness and nature.',
             },
             {
-              pantoneCode: 'PANTONE 18-0935 TCX',
-              pantoneName: 'Buckthorn Honey',
-              hex: '#A76F1F',
-              hsl: 'hsl(35, 69%, 39%)',
-              garmentUse: 'Sherpa-lined vests, striped rugby shirts, and winter boots',
-              trendInsight: 'Golden ochre bridges playful energy with practical stain-friendly depth.',
+              pantoneCode: 'PANTONE 13-0647 TCX',
+              pantoneName: 'Solaris Butter',
+              hex: '#F5DF4D',
+              hsl: 'hsl(52, 89%, 63%)',
+              garmentUse: 'Quilted gilets, knit cardigans, and color-blocked backpacks',
+              trendInsight: 'Uplifting warm yellow pairs effortlessly with denim and botanical greens.',
             },
           ],
         };
       }
 
-      // Default / Full Year / Eco / Streetwear Forecast
+      // 2027 Spring / Summer Official NYFW Pantone Fashion Color Trend Report Edition
+      if (isSS) {
+        return {
+          evolutionRuleTitle: '2026 Cloud Dancer & Serenity Mist → 2027 NYFW Aquatic Clarity',
+          evolutionExplanation: 'Moving beyond 2026’s muted neutrals, Pantone’s official 2027 Spring/Summer report infuses crisp waterborne clarity through Aqua Splash (14-4812 TCX) and Waterfall alongside sun-lit Anise Flower and Langoustino.',
+          macroColor: {
+            pantoneCode: 'PANTONE 14-4812 TCX',
+            pantoneName: 'Aqua Splash',
+            hex: '#85CED1',
+            hsl: 'hsl(182, 45%, 67%)',
+            rationale: `Published as Pantone's 2027 Color of the Year alongside the NYFW Spring/Summer 2027 report (${marketFocus}), PANTONE 14-4812 TCX Aqua Splash pairs seamlessly with Waterfall and Anise Flower for breezy coastal tailoring.`,
+          },
+          maleAdults: [
+            {
+              pantoneCode: 'PANTONE 19-4150 TCX',
+              pantoneName: 'Princess Blue',
+              hex: '#00539C',
+              hsl: 'hsl(208, 100%, 31%)',
+              garmentUse: 'Unstructured cotton blazers, crisp poplin shirts, and tailored shorts',
+              trendInsight: 'Headline regal blue from the official NYFW Spring/Summer 2027 Pantone report.',
+            },
+            {
+              pantoneCode: 'PANTONE 11-0105 TCX',
+              pantoneName: 'Antique White',
+              hex: '#EDE6D6',
+              hsl: 'hsl(42, 37%, 88%)',
+              garmentUse: 'Open-weave linen resort shirts, pleated trousers, and canvas sneakers',
+              trendInsight: 'Official 2027 Seasonless Core warm off-white replacing stark optic white.',
+            },
+            {
+              pantoneCode: 'PANTONE 15-0326 TCX',
+              pantoneName: 'Tarragon',
+              hex: '#8E9B77',
+              hsl: 'hsl(82, 15%, 54%)',
+              garmentUse: 'Lightweight nylon windbreakers, utility chinos, and overshirts',
+              trendInsight: 'Official 2027 Seasonless Core herbal green bringing calm natural balance.',
+            },
+          ],
+          femaleAdults: [
+            {
+              pantoneCode: 'PANTONE 15-5516 TCX',
+              pantoneName: 'Waterfall',
+              hex: '#4AB3B5',
+              hsl: 'hsl(181, 43%, 50%)',
+              garmentUse: 'Bias-cut silk slip dresses, fluid wide-leg suiting, and resort swimwear',
+              trendInsight: 'Official NYFW Spring/Summer 2027 blue-green companion to Aqua Splash.',
+            },
+            {
+              pantoneCode: 'PANTONE 12-0717 TCX',
+              pantoneName: 'Anise Flower',
+              hex: '#EFE6B8',
+              hsl: 'hsl(50, 62%, 83%)',
+              garmentUse: 'Sheer organza blouses, lightweight knit cardigans, and summer dresses',
+              trendInsight: 'Official NYFW SS27 delicate botanical yellow with airy luminosity.',
+            },
+            {
+              pantoneCode: 'PANTONE 16-1440 TCX',
+              pantoneName: 'Langoustino',
+              hex: '#E87A5D',
+              hsl: 'hsl(12, 75%, 64%)',
+              garmentUse: 'Sculptural knit tops, statement sandals, and warm-weather occasionwear',
+              trendInsight: 'Official NYFW SS27 sun-kissed coral adding warmth against aquatic blues.',
+            },
+          ],
+          kids: [
+            {
+              pantoneCode: 'PANTONE 12-0435 TCX',
+              pantoneName: 'Daiquiri Green',
+              hex: '#C5E17A',
+              hsl: 'hsl(76, 63%, 68%)',
+              garmentUse: 'Organic cotton jersey tees, sunhats, and lightweight play sets',
+              trendInsight: 'Official NYFW SS27 fresh lime-citrus shade built for energetic kidswear.',
+            },
+            {
+              pantoneCode: 'PANTONE 15-1910 TCX',
+              pantoneName: 'Rosy Future',
+              hex: '#F19CB2',
+              hsl: 'hsl(344, 75%, 78%)',
+              garmentUse: 'Muslin rompers, ribbed leggings, and embroidered denim jackets',
+              trendInsight: 'Official NYFW SS27 optimistic pink celebrating joy and playfulness.',
+            },
+            {
+              pantoneCode: 'PANTONE 16-1460 TCX',
+              pantoneName: 'Dragon Fire',
+              hex: '#F26627',
+              hsl: 'hsl(19, 89%, 55%)',
+              garmentUse: 'Waterproof windbreakers, swimwear capsules, and color-blocked sneakers',
+              trendInsight: 'Official NYFW SS27 high-visibility orange for active outdoor adventures.',
+            },
+          ],
+        };
+      }
+
+      // 2027 Autumn / Winter & Luxury Couture Edition (Grounded by Official 2027 Pantone Report)
+      if (isAW || isLuxury) {
+        return {
+          evolutionRuleTitle: '2026 Mocha Mousse → 2027 Chili Pepper, Blue Indigo & Aqua Splash',
+          evolutionExplanation: 'For Autumn/Winter 2027, Pantone pairs the luminous chill of Aqua Splash (14-4812 TCX) with Seasonless Core Blue Indigo, warm Arrowwood spice, and opulent Chili Pepper crimson.',
+          macroColor: {
+            pantoneCode: 'PANTONE 14-4812 TCX',
+            pantoneName: 'Aqua Splash',
+            hex: '#85CED1',
+            hsl: 'hsl(182, 45%, 67%)',
+            rationale: `In Pantone's official 2027 palette system for ${seasonCycle} (${marketFocus}), PANTONE 14-4812 TCX Aqua Splash acts as a luminous winter-glass accent against deep Blue Indigo, Chili Pepper crimson, and warm Arrowwood ochre.`,
+          },
+          maleAdults: [
+            {
+              pantoneCode: 'PANTONE 19-3928 TCX',
+              pantoneName: 'Blue Indigo',
+              hex: '#2D3856',
+              hsl: 'hsl(224, 31%, 26%)',
+              garmentUse: 'Double-breasted wool overcoats, selvedge denim, and merino knitwear',
+              trendInsight: 'Official 2027 Seasonless Core deep ink-indigo anchoring cold-weather tailoring.',
+            },
+            {
+              pantoneCode: 'PANTONE 16-2901 TCX',
+              pantoneName: 'Dolphin',
+              hex: '#8A8D8F',
+              hsl: 'hsl(204, 2%, 55%)',
+              garmentUse: 'Brushed flannel trousers, structured blazers, and cashmere scarves',
+              trendInsight: 'Official 2027 Seasonless Core architectural slate-gray neutral.',
+            },
+            {
+              pantoneCode: 'PANTONE 16-0954 TCX',
+              pantoneName: 'Arrowwood',
+              hex: '#C6923A',
+              hsl: 'hsl(38, 56%, 50%)',
+              garmentUse: 'Suede overshirts, heavy-gauge fisherman knits, and leather accessories',
+              trendInsight: 'Official 2027 Seasonless Core golden-amber spice warming dark winter coats.',
+            },
+          ],
+          femaleAdults: [
+            {
+              pantoneCode: 'PANTONE 19-1557 TCX',
+              pantoneName: 'Chili Pepper',
+              hex: '#9B1B30',
+              hsl: 'hsl(350, 70%, 36%)',
+              garmentUse: 'Velvet evening tailoring, silk midi skirts, and structured leather bags',
+              trendInsight: 'Official 2027 Pantone rich crimson-red leading autumn/winter statement looks.',
+            },
+            {
+              pantoneCode: 'PANTONE 15-3615 TCX',
+              pantoneName: 'Lavender Oil',
+              hex: '#B4A4C8',
+              hsl: 'hsl(267, 25%, 71%)',
+              garmentUse: 'Mohair sweaters, draped jersey dresses, and soft winter knit sets',
+              trendInsight: 'Official 2027 Pantone herbal lavender softening heavy cold-weather textures.',
+            },
+            {
+              pantoneCode: 'PANTONE 11-0105 TCX',
+              pantoneName: 'Antique White',
+              hex: '#EDE6D6',
+              hsl: 'hsl(42, 37%, 88%)',
+              garmentUse: 'Belted wool wrap coats, ribbed turtleneck columns, and shearling trim',
+              trendInsight: 'Official 2027 Seasonless Core winter cream for quiet-luxury monochrome dressing.',
+            },
+          ],
+          kids: [
+            {
+              pantoneCode: 'PANTONE 16-1460 TCX',
+              pantoneName: 'Dragon Fire',
+              hex: '#F26627',
+              hsl: 'hsl(19, 89%, 55%)',
+              garmentUse: 'Quilted puffer jackets, fleece pullovers, and knit beanies',
+              trendInsight: 'Official 2027 Pantone vibrant orange keeping winter kidswear warm and visible.',
+            },
+            {
+              pantoneCode: 'PANTONE 19-4150 TCX',
+              pantoneName: 'Princess Blue',
+              hex: '#00539C',
+              hsl: 'hsl(208, 100%, 31%)',
+              garmentUse: 'Stretch corduroy dungarees, brushed flannel shirts, and insulated parkas',
+              trendInsight: 'Official 2027 Pantone bold royal blue engineered for durable schoolwear.',
+            },
+            {
+              pantoneCode: 'PANTONE 16-0954 TCX',
+              pantoneName: 'Arrowwood',
+              hex: '#C6923A',
+              hsl: 'hsl(38, 56%, 50%)',
+              garmentUse: 'Sherpa-lined vests, striped rugby shirts, and winter boots',
+              trendInsight: 'Official 2027 Seasonless Core golden-honey hue for everyday practicality.',
+            },
+          ],
+        };
+      }
+
+      // Default: 2027 Full Year / Cross-Season Official Published Pantone Edition
       return {
+        evolutionRuleTitle: '2026 Cloud Dancer Neutrality → 2027 Aqua Splash Rejuvenation',
+        evolutionExplanation: 'After 2026’s serene Cloud Dancer (11-4201 TCX) and Mocha Mousse grounded global wardrobes, Pantone’s official 2027 Color of the Year—PANTONE 14-4812 TCX Aqua Splash—introduces crisp, waterborne optimism balanced by Tarragon and Blue Indigo.',
         macroColor: {
-          pantoneCode: isEco ? 'PANTONE 18-0135 TCX' : isStreet ? 'PANTONE 17-3938 TCX' : 'PANTONE 18-5616 TCX',
-          pantoneName: isEco ? 'Treetop Botanical' : isStreet ? 'Electric Very Peri' : 'Balsam Mineral',
-          hex: isEco ? '#476A30' : isStreet ? '#6667AB' : '#576664',
-          hsl: isEco ? 'hsl(96, 38%, 30%)' : isStreet ? 'hsl(239, 29%, 54%)' : 'hsl(172, 8%, 37%)',
-          rationale: `Synthesizing ${targetYear} global runway collections and ${marketFocus} data reveals a decisive shift toward restorative, tactically grounded pigments that balance digital clarity with durable natural fibers.`,
+          pantoneCode: 'PANTONE 14-4812 TCX',
+          pantoneName: isStreet ? 'Aqua Splash (Digital Pulse)' : 'Aqua Splash',
+          hex: '#85CED1',
+          hsl: 'hsl(182, 45%, 67%)',
+          rationale: `Officially published by the Pantone Color Institute as the 2027 Color of the Year, PANTONE 14-4812 TCX Aqua Splash is a waterborne blue-green hue that revives and rejuvenates—anchoring ${marketFocus} with fresh optimism after 2026's Cloud Dancer neutral.`,
         },
         maleAdults: [
           {
-            pantoneCode: 'PANTONE 19-4914 TCX',
-            pantoneName: 'Deep Fjord Teal',
-            hex: '#18454B',
-            hsl: 'hsl(187, 52%, 19%)',
-            garmentUse: 'Structured wool overcoats, technical field jackets, and selvedge denim',
-            trendInsight: 'Replaces standard navy in menswear tailoring with richer oceanic depth.',
+            pantoneCode: 'PANTONE 19-4150 TCX',
+            pantoneName: 'Princess Blue',
+            hex: '#00539C',
+            hsl: 'hsl(208, 100%, 31%)',
+            garmentUse: 'Structured wool blazers, crisp poplin shirting, and technical outerwear',
+            trendInsight: 'Headline menswear blue from the official 2027 Pantone Fashion Color Trend Report.',
           },
           {
-            pantoneCode: 'PANTONE 16-0928 TCX',
-            pantoneName: 'Warm Limestone',
-            hex: '#AF9483',
-            hsl: 'hsl(23, 21%, 60%)',
-            garmentUse: 'Brushed cotton overshirts, relaxed linen trousers, and suede loafers',
-            trendInsight: 'Anchors quiet-luxury neutral layering across trans-seasonal wardrobes.',
+            pantoneCode: 'PANTONE 15-0326 TCX',
+            pantoneName: 'Tarragon',
+            hex: '#8E9B77',
+            hsl: 'hsl(82, 15%, 54%)',
+            garmentUse: 'Brushed cotton overshirts, relaxed chinos, and utility jackets',
+            trendInsight: 'Official 2027 Seasonless Core botanical green grounding aquatic accents.',
           },
           {
-            pantoneCode: 'PANTONE 18-0935 TCX',
-            pantoneName: 'Buckthorn Ochre',
-            hex: '#A76F1F',
-            hsl: 'hsl(35, 69%, 39%)',
-            garmentUse: 'Ribbed merino knitwear, utility workwear accents, and leather goods',
-            trendInsight: 'Injects heritage warmth into utilitarian menswear silhouettes.',
+            pantoneCode: 'PANTONE 19-3928 TCX',
+            pantoneName: 'Blue Indigo',
+            hex: '#2D3856',
+            hsl: 'hsl(224, 31%, 26%)',
+            garmentUse: 'Selvedge denim, tailored overcoats, and fine merino knitwear',
+            trendInsight: 'Official 2027 Seasonless Core deep architectural navy for year-round wear.',
           },
         ],
         femaleAdults: [
           {
-            pantoneCode: 'PANTONE 18-1750 TCX',
-            pantoneName: 'Velvet Crimson',
-            hex: '#BB2649',
-            hsl: 'hsl(346, 66%, 44%)',
-            garmentUse: 'Draped silk eveningwear, sculptural blazers, and statement knit sets',
-            trendInsight: 'High-emotion berry-crimson leads womenswear runway focal points.',
+            pantoneCode: 'PANTONE 15-5516 TCX',
+            pantoneName: 'Waterfall',
+            hex: '#4AB3B5',
+            hsl: 'hsl(181, 43%, 50%)',
+            garmentUse: 'Draped silk dresses, fluid wide-leg suiting, and resort knitwear',
+            trendInsight: 'Official 2027 Pantone vibrant blue-green companion to Aqua Splash.',
           },
           {
-            pantoneCode: 'PANTONE 13-4405 TCX',
-            pantoneName: 'Glacier Skyway',
-            hex: '#ADBED3',
-            hsl: 'hsl(213, 30%, 75%)',
-            garmentUse: 'Crisp poplin shirting, sheer organza overlays, and fluid suiting',
-            trendInsight: 'Provides an airy, digital-pastel counterbalance to grounded earth tones.',
+            pantoneCode: 'PANTONE 18-1762 TCX',
+            pantoneName: 'Hibiscus',
+            hex: '#C82D4B',
+            hsl: 'hsl(348, 63%, 48%)',
+            garmentUse: 'Sculptural blazers, evening occasionwear, and statement leather bags',
+            trendInsight: 'Official 2027 Pantone bold crimson-red providing high-contrast warmth.',
           },
           {
-            pantoneCode: 'PANTONE 19-1220 TCX',
-            pantoneName: 'Roasted Espresso',
-            hex: '#54392D',
-            hsl: 'hsl(18, 30%, 25%)',
-            garmentUse: 'Monochrome leather trench coats, cashmere columns, and woven bags',
-            trendInsight: 'Continues its dominance over harsh black in contemporary womenswear.',
+            pantoneCode: 'PANTONE 15-3615 TCX',
+            pantoneName: 'Lavender Oil',
+            hex: '#B4A4C8',
+            hsl: 'hsl(267, 25%, 71%)',
+            garmentUse: 'Sheer organza blouses, soft knit sets, and contemporary tailoring',
+            trendInsight: 'Official 2027 Pantone herbal pastel balancing vivid blues and reds.',
           },
         ],
         kids: [
           {
-            pantoneCode: 'PANTONE 15-1247 TCX',
-            pantoneName: 'Sunburst Tangerine',
-            hex: '#F88F58',
-            hsl: 'hsl(21, 92%, 66%)',
+            pantoneCode: 'PANTONE 16-1460 TCX',
+            pantoneName: 'Dragon Fire',
+            hex: '#F26627',
+            hsl: 'hsl(19, 89%, 55%)',
             garmentUse: 'Organic fleece hoodies, waterproof rain shells, and activewear sets',
-            trendInsight: 'High-visibility, optimistic citrus energy engineered for joyful kidswear.',
+            trendInsight: 'Official 2027 Pantone high-energy orange engineered for playful visibility.',
           },
           {
-            pantoneCode: 'PANTONE 16-5815 TCX',
-            pantoneName: 'Sprout Jadeite',
-            hex: '#5DB996',
-            hsl: 'hsl(157, 39%, 55%)',
-            garmentUse: 'Stretch corduroy dungarees, striped jersey tees, and sneakers',
-            trendInsight: 'Gender-neutral botanical green bridging playfulness and nature.',
+            pantoneCode: 'PANTONE 12-0435 TCX',
+            pantoneName: 'Daiquiri Green',
+            hex: '#C5E17A',
+            hsl: 'hsl(76, 63%, 68%)',
+            garmentUse: 'Jersey tees, stretch dungarees, and breathable summer sneakers',
+            trendInsight: 'Official 2027 Pantone fresh lime-citrus shade celebrating outdoor play.',
           },
           {
-            pantoneCode: 'PANTONE 13-0647 TCX',
-            pantoneName: 'Solaris Butter',
-            hex: '#F5DF4D',
-            hsl: 'hsl(52, 89%, 63%)',
-            garmentUse: 'Quilted gilets, knit cardigans, and color-blocked backpacks',
-            trendInsight: 'Uplifting warm yellow pairs effortlessly with denim and botanical greens.',
+            pantoneCode: 'PANTONE 15-1910 TCX',
+            pantoneName: 'Rosy Future',
+            hex: '#F19CB2',
+            hsl: 'hsl(344, 75%, 78%)',
+            garmentUse: 'Ribbed cotton sets, quilted gilets, and color-blocked backpacks',
+            trendInsight: 'Official 2027 Pantone joyful pink pairing effortlessly with Aqua Splash.',
           },
         ],
       };
@@ -1421,19 +1389,19 @@
     }
 
     /* --------------------------------------------------------------------------
-       F. OPTIONAL GEMINI 2.5 FLASH API CALLS (FREE-TIER SAFE, GRACEFUL FALLBACK)
+       F. GEMINI 3.5 FLASH-LITE API CALLS (DECEMBER 2026 SPEC, GRACEFUL FALLBACK)
        -------------------------------------------------------------------------- */
     async function verifyPantoneWithAI() {
       const raw = document.getElementById('colorCodeInput').value;
       const parsed = parseUserColorInput(raw);
       if (!parsed) {
-        showNotice('Invalid Color Code', 'Please enter a valid HEX (e.g. #5D7089), HSL (e.g. hsl(214, 19%, 45%)), or RGB value.');
+        showNotice('Invalid Color Code', 'Please enter a valid HEX (e.g. #85CED1), HSL (e.g. hsl(182, 45%, 67%)), or RGB value.');
         return;
       }
 
       if (!state.apiKey) {
         matchColorToPantone();
-        showToast('Matched via Built-In CIE L*a*b* Pantone Engine!');
+        showToast('Matched via Built-In 2027 CIE L*a*b* Pantone Engine!');
         return;
       }
 
@@ -1445,11 +1413,12 @@
 
       try {
         const inputHsl = rgbToHslString(parsed.r, parsed.g, parsed.b);
-        const prompt = `Identify the closest authentic Pantone Fashion, Home + Interiors (TCX or TPG) color code and official Pantone color name for HEX ${parsed.hex} (${inputHsl}). Return JSON only.`;
+        const prompt = `Identify the closest authentic Pantone Fashion, Home + Interiors (TCX or TPG) color code and official Pantone color name (including 2027 Pantone Color of the Year 14-4812 TCX Aqua Splash and NYFW 2027 palettes) for HEX ${parsed.hex} (${inputHsl}). Return JSON only.`;
 
         const payload = {
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: {
+            thinkingConfig: { thinkingLevel: 'minimal' },
             responseMimeType: 'application/json',
             responseSchema: {
               type: 'OBJECT',
@@ -1465,7 +1434,7 @@
         };
 
         const response = await fetch(
-          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+          GEMINI_API_ENDPOINT,
           {
             method: 'POST',
             headers: {
@@ -1485,7 +1454,7 @@
         if (text) {
           const match = JSON.parse(text);
           document.getElementById('matcherPantoneSwatch').style.backgroundColor = normalizeHex(match.matchedHex);
-          document.getElementById('matcherSimilarityBadge').textContent = 'Gemini 2.5 AI Verified TCX';
+          document.getElementById('matcherSimilarityBadge').textContent = 'Gemini 3.5 AI Verified TCX';
           document.getElementById('matcherPantoneName').textContent = match.pantoneName;
           document.getElementById('matcherPantoneCode').textContent = match.pantoneCode;
           document.getElementById('matcherHslCode').textContent = match.matchedHsl;
@@ -1496,7 +1465,7 @@
         matchColorToPantone();
         showNotice(
           'Using Built-In Perceptual Matcher',
-          'Live AI verification could not be reached (check API key or rate limit), so your color was matched locally using CIE L*a*b* color science.'
+          'Live Gemini 3.5 Flash-Lite verification could not be reached (check API key or rate limit), so your color was matched locally using CIE L*a*b* color science.'
         );
       } finally {
         btn.disabled = false;
@@ -1512,10 +1481,14 @@
       const seasonCycle = document.getElementById('seasonSelect').value;
       const marketFocus = document.getElementById('marketFocusSelect').value;
 
-      // If no API key is entered, immediately generate via the built-in seasonal & market matrix
+      // If no API key is entered, immediately load the published 2027 or forecasted 2028 matrix
       if (!state.apiKey) {
         applyBuiltInForecast(targetYear, seasonCycle, marketFocus);
-        showToast(`Generated ${targetYear} ${seasonCycle} Forecast!`);
+        showToast(
+          targetYear === '2027'
+            ? `Loaded Official 2027 Pantone Palette (${seasonCycle})!`
+            : `Generated ${targetYear} ${seasonCycle} Forecast!`
+        );
         document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
@@ -1523,19 +1496,23 @@
       const analyzeBtn = document.getElementById('analyzeBtn');
       const analyzeBtnLabel = document.getElementById('analyzeBtnLabel');
       analyzeBtn.disabled = true;
-      analyzeBtnLabel.textContent = 'Forecasting with Gemini 2.5 Flash...';
+      analyzeBtnLabel.textContent = 'Forecasting...';
 
       try {
         const promptText = `
 You are a Senior Color Forecaster at the Pantone Color Institute.
-Predict the fashion color palette for ${targetYear} (${seasonCycle}) focused on "${marketFocus}".
+Note that Pantone has officially published PANTONE 14-4812 TCX Aqua Splash (#85CED1) as the 2027 Color of the Year (following 2026's Cloud Dancer 11-4201 TCX), alongside the NYFW Spring/Summer 2027 Fashion Color Trend Report (Anise Flower, Princess Blue, Waterfall, Langoustino, Chili Pepper, Rosy Future, Dragon Fire, Daiquiri Green, Hibiscus, Lavender Oil).
+
+Generate the fashion color palette for ${targetYear} (${seasonCycle}) focused on "${marketFocus}".
+If ${targetYear} is 2027, anchor the macroColor on the officially published PANTONE 14-4812 TCX Aqua Splash (#85CED1) and align the demographic palettes with official 2027 Pantone fashion colors. If ${targetYear} is 2028, predict the chromatic evolution following 2027's Aqua Splash.
+
 Provide:
 1. One Macro "Pantone Color of the Year ${targetYear}"
-2. Exactly THREE (3) forecasted colors for Male Adults apparel
-3. Exactly THREE (3) forecasted colors for Female Adults apparel
-4. Exactly THREE (3) forecasted colors for Kids apparel
+2. Exactly THREE (3) colors for Male Adults apparel
+3. Exactly THREE (3) colors for Female Adults apparel
+4. Exactly THREE (3) colors for Kids apparel
 
-For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-5616 TCX"), evocative Pantone color name, accurate HEX code (e.g., "#576664"), exact matching HSL string (e.g., "hsl(172, 8%, 37%)"), garmentUse, and trendInsight.
+For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 14-4812 TCX"), official/evocative Pantone color name, accurate HEX code (e.g., "#85CED1"), exact matching HSL string (e.g., "hsl(182, 45%, 67%)"), garmentUse, and trendInsight.
         `.trim();
 
         const demographicColorSchema = {
@@ -1573,7 +1550,7 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
         };
 
         const response = await fetch(
-          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+          GEMINI_API_ENDPOINT,
           {
             method: 'POST',
             headers: {
@@ -1583,6 +1560,7 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
             body: JSON.stringify({
               contents: [{ parts: [{ text: promptText }] }],
               generationConfig: {
+                thinkingConfig: { thinkingLevel: 'minimal' },
                 responseMimeType: 'application/json',
                 responseSchema,
               },
@@ -1601,18 +1579,18 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
         const parsedForecast = JSON.parse(rawJson);
         state.forecastData = parsedForecast;
         renderForecastResults(parsedForecast, targetYear, seasonCycle, marketFocus);
-        showToast(`Live Gemini 2.5 Forecast Ready for ${targetYear}!`);
+        showToast(`Gemini 3.5 Flash-Lite Palette Ready for ${targetYear}!`);
         document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
         console.warn('Live forecast fallback:', err);
         applyBuiltInForecast(targetYear, seasonCycle, marketFocus);
         showNotice(
-          'Switched to Built-In Forecast Engine',
-          'Your Gemini API request hit a key or rate limit, so TREND COLOUR GUESSER automatically generated the curated forecast using its built-in trend matrix.'
+          'Switched to Built-In 2027/2028 Engine',
+          'Your Gemini 3.5 Flash-Lite request hit a key or rate limit, so TREND COLOUR GUESSER automatically loaded the published 2027 / forecasted 2028 palette locally.'
         );
       } finally {
         analyzeBtn.disabled = false;
-        analyzeBtnLabel.textContent = 'Generate Next-Year Pantone Forecast';
+        analyzeBtnLabel.textContent = 'Forecast Palette';
       }
     }
 
@@ -1621,7 +1599,39 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
        -------------------------------------------------------------------------- */
     function renderForecastResults(data, targetYear, seasonCycle, marketFocus) {
       document.getElementById('resultYearHeading').textContent = targetYear;
-      document.getElementById('forecastContextBadge').textContent = `${seasonCycle} • ${marketFocus}`;
+
+      // Render 2026 Baseline -> Target Year Chromatic Evolution Bridge
+      const evoYearEl = document.getElementById('evolutionTargetYearLabel');
+      const evoTitleEl = document.getElementById('evolutionPrincipleTitle');
+      const evoSummaryEl = document.getElementById('evolutionLogicSummary');
+      const presentGrid = document.getElementById('presentTrendsGrid');
+
+      if (evoYearEl) evoYearEl.textContent = targetYear;
+      if (evoTitleEl) {
+        evoTitleEl.textContent =
+          data.evolutionRuleTitle || `2026 Cloud Dancer Neutrality → ${targetYear} Chromatic Shift`;
+      }
+      if (evoSummaryEl) {
+        evoSummaryEl.textContent =
+          data.evolutionExplanation ||
+          `Grounded in 2026's Cloud Dancer (11-4201 TCX) and Mocha Mousse baseline, ${targetYear} transitions toward waterborne clarity and balanced seasonal contrast.`;
+      }
+      if (presentGrid) {
+        presentGrid.innerHTML = DEFAULT_2026_TREND_BASELINE.dominantColors
+          .map(
+            (item) => `
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-stone-50 dark:bg-slate-950 border border-stone-200/90 dark:border-slate-800">
+              <div class="w-12 h-12 rounded-xl swatch-fabric-texture shrink-0 border border-black/10" style="background-color: ${item.hex};"></div>
+              <div class="min-w-0">
+                <p class="font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">${item.pantoneCode}</p>
+                <p class="font-serif text-sm font-bold text-stone-900 dark:text-white truncate">${item.pantoneName}</p>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">${item.role}</p>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
 
       const macro = data.macroColor;
       const cleanMacroHex = normalizeHex(macro.hex);
@@ -1711,17 +1721,17 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
       let cards = [];
       if (tabKey === 'overall') {
         cards = [
-          { ...data.macroColor, tag: 'MACRO HERO', garmentType: 'fabric' },
-          { ...(data.maleAdults?.[0] || data.macroColor), tag: 'MALE LEAD', garmentType: 'male' },
-          { ...(data.femaleAdults?.[0] || data.macroColor), tag: 'FEMALE LEAD', garmentType: 'female' },
-          { ...(data.kids?.[0] || data.macroColor), tag: 'KIDS LEAD', garmentType: 'kids' },
+          { ...data.macroColor, tag: 'MACRO', garmentType: 'fabric' },
+          { ...(data.maleAdults?.[0] || data.macroColor), tag: 'MALE', garmentType: 'male' },
+          { ...(data.femaleAdults?.[0] || data.macroColor), tag: 'FEMALE', garmentType: 'female' },
+          { ...(data.kids?.[0] || data.macroColor), tag: 'KIDS', garmentType: 'kids' },
         ];
       } else {
         const garmentMap = { maleAdults: 'male', femaleAdults: 'female', kids: 'kids' };
-        const labelMap = { maleAdults: 'MENSWEAR', femaleAdults: 'WOMENSWEAR', kids: 'KIDSWEAR' };
-        cards = (data[tabKey] || []).map((item, idx) => ({
+        const labelMap = { maleAdults: 'MALE', femaleAdults: 'FEMALE', kids: 'KIDS' };
+        cards = (data[tabKey] || []).map((item) => ({
           ...item,
-          tag: `${labelMap[tabKey]} 0${idx + 1}`,
+          tag: labelMap[tabKey],
           garmentType: garmentMap[tabKey],
         }));
       }
@@ -1767,7 +1777,7 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
       const isHslPrimary = state.primaryCodeMode === 'hsl';
 
       container.innerHTML = colors
-        .map((item, index) => {
+        .map((item) => {
           const hex = normalizeHex(item.hex);
           const primaryCode = isHslPrimary ? item.hsl : item.pantoneCode;
           const secondaryCode = isHslPrimary ? item.pantoneCode : item.hsl;
@@ -1781,10 +1791,7 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
                   class="h-44 swatch-fabric-texture p-4 flex flex-col justify-between relative"
                   style="background-color: ${hex};"
                 >
-                  <div class="flex items-center justify-between">
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-white/95 text-stone-900 shadow-sm">
-                      0${index + 1}
-                    </span>
+                  <div class="flex items-center justify-end">
                     <button
                       type="button"
                       onclick="copyToClipboard('${hex}', 'HEX')"
@@ -1833,14 +1840,9 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
                     </button>
                   </div>
 
-                  <div class="pt-1">
-                    <p class="text-[11px] font-mono uppercase tracking-wider text-stone-400 mb-1">
-                      Apparel &amp; Textile Application
-                    </p>
-                    <p class="text-xs font-medium text-stone-800 dark:text-stone-200">
-                      ${item.garmentUse}
-                    </p>
-                  </div>
+                  <p class="text-xs font-medium text-stone-800 dark:text-stone-200 pt-1">
+                    ${item.garmentUse}
+                  </p>
 
                   <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed border-t border-stone-100 dark:border-slate-800 pt-3">
                     ${item.trendInsight}
@@ -1854,10 +1856,10 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
     }
 
     function normalizeHex(hex) {
-      if (!hex) return '#576664';
+      if (!hex) return '#85CED1';
       let clean = hex.trim();
       if (!clean.startsWith('#')) clean = '#' + clean;
-      return /^#[0-9A-Fa-f]{6}$/.test(clean) ? clean.toUpperCase() : '#576664';
+      return /^#[0-9A-Fa-f]{6}$/.test(clean) ? clean.toUpperCase() : '#85CED1';
     }
 
     /* --------------------------------------------------------------------------
@@ -1878,7 +1880,7 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       let items = [];
-      let heading = `${targetYear} TREND COLOUR GUESSER — PANTONE FORECAST BOARD`;
+      let heading = `${targetYear} TREND COLOUR GUESSER — PANTONE BOARD`;
       if (tabKey === 'overall') {
         items = [
           data.macroColor,
@@ -1886,14 +1888,14 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
           ...(data.femaleAdults || []).slice(0, 1),
           ...(data.kids || []).slice(0, 1),
         ];
-        heading = `${targetYear} MACRO & CROSS-DEMOGRAPHIC PANTONE BOARD`;
+        heading = `${targetYear} TREND COLOUR GUESSER — OVERVIEW BOARD`;
       } else {
         items = data[tabKey] || [];
-        heading = `${targetYear} ${tabKey.replace(/([A-Z])/g, ' $1').toUpperCase()} — PANTONE SWATCH BOARD`;
+        heading = `${targetYear} ${tabKey.replace(/([A-Z])/g, ' $1').toUpperCase()} — PANTONE BOARD`;
       }
 
       ctx.fillStyle = '#F8FAFC';
-      ctx.font = 'bold 26px sans-serif';
+      ctx.font = '600 24px Outfit, Inter, sans-serif';
       ctx.fillText(heading, 60, 72);
 
       const gap = 36;
@@ -1912,19 +1914,19 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 18-
         ctx.fillRect(x + 18, y + 18, cardW - 36, cardH - 160);
 
         ctx.fillStyle = '#0F172A';
-        ctx.font = 'bold 19px monospace';
+        ctx.font = '700 18px "Space Mono", monospace';
         ctx.fillText(c.pantoneCode, x + 22, y + cardH - 96);
 
-        ctx.font = 'bold 21px sans-serif';
+        ctx.font = '600 21px Outfit, Inter, sans-serif';
         ctx.fillText(c.pantoneName, x + 22, y + cardH - 62);
 
         ctx.fillStyle = '#475569';
-        ctx.font = '15px monospace';
+        ctx.font = '400 14px "Space Mono", monospace';
         ctx.fillText(`${c.hsl} | ${normalizeHex(c.hex)}`, x + 22, y + cardH - 28);
       });
 
       const link = document.createElement('a');
-      link.download = `chromacast-${targetYear}-${tabKey}-pantone-board.png`;
+      link.download = `trend-colour-guesser-${targetYear}-${tabKey}-board.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       showToast('Downloaded Pantone Swatch Board PNG!');
