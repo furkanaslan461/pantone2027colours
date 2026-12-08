@@ -44,34 +44,37 @@
   </script>
 
   <style>
+    /* Ensure consistent sRGB color rendering and prevent browser dark-mode auto-inversion on swatches */
+    :root {
+      color-scheme: light dark;
+    }
+
+    .pantone-swatch-exact {
+      forced-color-adjust: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
     /* Tactile woven cotton/linen textile grain for Pantone TCX swatches */
     .swatch-fabric-texture {
+      forced-color-adjust: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
       background-image:
         repeating-linear-gradient(
           0deg,
-          rgba(255, 255, 255, 0.05) 0px,
-          rgba(255, 255, 255, 0.05) 1px,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
           transparent 1px,
-          transparent 3px
+          transparent 4px
         ),
         repeating-linear-gradient(
           90deg,
-          rgba(0, 0, 0, 0.04) 0px,
-          rgba(0, 0, 0, 0.04) 1px,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
           transparent 1px,
-          transparent 3px
+          transparent 4px
         );
-    }
-
-    /* Diagonal twill weave texture for garment silhouettes */
-    .twill-weave-bg {
-      background-image: repeating-linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0.04) 0px,
-        rgba(255, 255, 255, 0.04) 2px,
-        transparent 2px,
-        transparent 6px
-      );
     }
 
     @keyframes fadeUp {
@@ -195,6 +198,7 @@
               </label>
               <select
                 id="targetYearSelect"
+                onchange="onForecastFilterChange()"
                 class="w-full rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="2027" selected>2027 (Published)</option>
@@ -209,6 +213,7 @@
               </label>
               <select
                 id="seasonSelect"
+                onchange="onForecastFilterChange()"
                 class="w-full rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="Full Year / Cross-Season" selected>Full Year</option>
@@ -225,6 +230,7 @@
             </label>
             <select
               id="marketFocusSelect"
+              onchange="onForecastFilterChange()"
               class="w-full rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
               <option value="Global Ready-to-Wear & Contemporary Retail">Ready-to-Wear &amp; Retail</option>
@@ -295,8 +301,8 @@
             <div class="sm:col-span-4 flex h-24 rounded-xl overflow-hidden border border-stone-200 dark:border-slate-700 shadow-sm">
               <div
                 id="matcherInputSwatch"
-                class="w-1/2 h-full"
-                style="background-color: #5D7089;"
+                class="w-1/2 h-full pantone-swatch-exact"
+                style="background: #5D7089; background-color: #5D7089;"
               ></div>
               <div
                 id="matcherPantoneSwatch"
@@ -837,383 +843,586 @@
     /* --------------------------------------------------------------------------
        D. PUBLISHED 2027 PANTONE PALETTES & 2028 NEXT-YEAR FORECAST MATRIX
        -------------------------------------------------------------------------- */
-    function buildCuratedForecast(targetYear, seasonCycle, marketFocus) {
-      const is2028 = targetYear === '2028';
-      const isSS = seasonCycle.includes('Spring');
-      const isAW = seasonCycle.includes('Autumn');
-      const isLuxury = marketFocus.includes('Luxury');
-      const isStreet = marketFocus.includes('Streetwear');
-      const isEco = marketFocus.includes('Eco-Conscious');
+    const SWATCH_CATALOG = {
+      aquaSplash:   { pantoneCode: 'PANTONE 14-4812 TCX', pantoneName: 'Aqua Splash',    hex: '#85CED1', hsl: 'hsl(182, 45%, 67%)' },
+      waterfall:    { pantoneCode: 'PANTONE 15-5516 TCX', pantoneName: 'Waterfall',      hex: '#4AB3B5', hsl: 'hsl(181, 43%, 50%)' },
+      princessBlue: { pantoneCode: 'PANTONE 19-4150 TCX', pantoneName: 'Princess Blue',  hex: '#00539C', hsl: 'hsl(208, 100%, 31%)' },
+      hibiscus:     { pantoneCode: 'PANTONE 18-1762 TCX', pantoneName: 'Hibiscus',       hex: '#C82D4B', hsl: 'hsl(348, 63%, 48%)' },
+      aniseFlower:  { pantoneCode: 'PANTONE 12-0717 TCX', pantoneName: 'Anise Flower',   hex: '#EFE6B8', hsl: 'hsl(50, 62%, 83%)' },
+      langoustino:  { pantoneCode: 'PANTONE 16-1440 TCX', pantoneName: 'Langoustino',    hex: '#E87A5D', hsl: 'hsl(12, 75%, 64%)' },
+      chiliPepper:  { pantoneCode: 'PANTONE 19-1557 TCX', pantoneName: 'Chili Pepper',   hex: '#9B1B30', hsl: 'hsl(350, 70%, 36%)' },
+      rosyFuture:   { pantoneCode: 'PANTONE 15-1910 TCX', pantoneName: 'Rosy Future',    hex: '#F19CB2', hsl: 'hsl(344, 75%, 78%)' },
+      dragonFire:   { pantoneCode: 'PANTONE 16-1460 TCX', pantoneName: 'Dragon Fire',    hex: '#F26627', hsl: 'hsl(19, 89%, 55%)' },
+      daiquiriGreen:{ pantoneCode: 'PANTONE 12-0435 TCX', pantoneName: 'Daiquiri Green', hex: '#C5E17A', hsl: 'hsl(76, 63%, 68%)' },
+      lavenderOil:  { pantoneCode: 'PANTONE 15-3615 TCX', pantoneName: 'Lavender Oil',   hex: '#B4A4C8', hsl: 'hsl(267, 25%, 71%)' },
+      antiqueWhite: { pantoneCode: 'PANTONE 11-0105 TCX', pantoneName: 'Antique White',  hex: '#EDE6D6', hsl: 'hsl(42, 37%, 88%)' },
+      tarragon:     { pantoneCode: 'PANTONE 15-0326 TCX', pantoneName: 'Tarragon',       hex: '#8E9B77', hsl: 'hsl(82, 15%, 54%)' },
+      arrowwood:    { pantoneCode: 'PANTONE 16-0954 TCX', pantoneName: 'Arrowwood',      hex: '#C6923A', hsl: 'hsl(38, 56%, 50%)' },
+      blueIndigo:   { pantoneCode: 'PANTONE 19-3928 TCX', pantoneName: 'Blue Indigo',    hex: '#2D3856', hsl: 'hsl(224, 31%, 26%)' },
+      dolphin:      { pantoneCode: 'PANTONE 16-2901 TCX', pantoneName: 'Dolphin',        hex: '#8A8D8F', hsl: 'hsl(204, 2%, 55%)' },
+      balsamGreen:  { pantoneCode: 'PANTONE 18-5616 TCX', pantoneName: 'Balsam Mineral', hex: '#576664', hsl: 'hsl(172, 8%, 37%)' },
+      treetop:      { pantoneCode: 'PANTONE 18-0135 TCX', pantoneName: 'Treetop',        hex: '#476A30', hsl: 'hsl(96, 38%, 30%)' },
+      veryPeri:     { pantoneCode: 'PANTONE 17-3938 TCX', pantoneName: 'Very Peri',      hex: '#6667AB', hsl: 'hsl(239, 29%, 54%)' },
+      marsala:      { pantoneCode: 'PANTONE 18-1438 TCX', pantoneName: 'Marsala',        hex: '#955251', hsl: 'hsl(1, 30%, 45%)' },
+      aquaSky:      { pantoneCode: 'PANTONE 14-4811 TCX', pantoneName: 'Aqua Sky',       hex: '#7BC4C4', hsl: 'hsl(180, 38%, 63%)' },
+      peachFuzz:    { pantoneCode: 'PANTONE 13-1023 TCX', pantoneName: 'Peach Fuzz',     hex: '#FFBE98', hsl: 'hsl(22, 100%, 80%)' },
+      greenery:     { pantoneCode: 'PANTONE 15-0343 TCX', pantoneName: 'Greenery',       hex: '#88B04B', hsl: 'hsl(84, 40%, 49%)' },
+      blueTurquoise:{ pantoneCode: 'PANTONE 15-5217 TCX', pantoneName: 'Blue Turquoise', hex: '#53B0AE', hsl: 'hsl(179, 37%, 51%)' },
+      deepTeal:     { pantoneCode: 'PANTONE 19-4914 TCX', pantoneName: 'Deep Fjord Teal',hex: '#18454B', hsl: 'hsl(187, 52%, 19%)' },
+      rifleGreen:   { pantoneCode: 'PANTONE 19-0419 TCX', pantoneName: 'Rifle Green',    hex: '#414832', hsl: 'hsl(79, 18%, 24%)' },
+      ultraViolet:  { pantoneCode: 'PANTONE 18-3838 TCX', pantoneName: 'Ultra Violet',   hex: '#5F4B8B', hsl: 'hsl(259, 30%, 42%)' },
+      warmTaupe:    { pantoneCode: 'PANTONE 16-0928 TCX', pantoneName: 'Warm Limestone', hex: '#AF9483', hsl: 'hsl(23, 21%, 60%)' },
+      buckthorn:    { pantoneCode: 'PANTONE 18-0935 TCX', pantoneName: 'Buckthorn Ochre',hex: '#A76F1F', hsl: 'hsl(35, 69%, 39%)' },
+      vivaMagenta:  { pantoneCode: 'PANTONE 18-1750 TCX', pantoneName: 'Velvet Crimson', hex: '#BB2649', hsl: 'hsl(346, 66%, 44%)' },
+      skyway:       { pantoneCode: 'PANTONE 13-4405 TCX', pantoneName: 'Glacier Skyway', hex: '#ADBED3', hsl: 'hsl(213, 30%, 75%)' },
+      pottingSoil:  { pantoneCode: 'PANTONE 19-1220 TCX', pantoneName: 'Roasted Espresso',hex:'#54392D', hsl: 'hsl(18, 30%, 25%)' },
+      tangerine:    { pantoneCode: 'PANTONE 15-1247 TCX', pantoneName: 'Sunburst Tangerine',hex:'#F88F58',hsl: 'hsl(21, 92%, 66%)' },
+      jadeite:      { pantoneCode: 'PANTONE 16-5815 TCX', pantoneName: 'Sprout Jadeite', hex: '#5DB996', hsl: 'hsl(157, 39%, 55%)' },
+      illuminating: { pantoneCode: 'PANTONE 13-0647 TCX', pantoneName: 'Solaris Butter', hex: '#F5DF4D', hsl: 'hsl(52, 89%, 63%)' },
+      coronadoBlue: { pantoneCode: 'PANTONE 17-4021 TCX', pantoneName: 'Coronado Blue',  hex: '#5D7089', hsl: 'hsl(214, 19%, 45%)' },
+      dressBlues:   { pantoneCode: 'PANTONE 19-4024 TCX', pantoneName: 'Dress Blues',    hex: '#2A3244', hsl: 'hsl(222, 24%, 22%)' },
+      mochaMousse:  { pantoneCode: 'PANTONE 17-1230 TCX', pantoneName: 'Mocha Mousse',   hex: '#A47864', hsl: 'hsl(19, 26%, 52%)' },
+      emerald:      { pantoneCode: 'PANTONE 17-5641 TCX', pantoneName: 'Emerald',        hex: '#009B77', hsl: 'hsl(166, 100%, 30%)' },
+      serenity:     { pantoneCode: 'PANTONE 15-3919 TCX', pantoneName: 'Serenity Mist',  hex: '#91A8D0', hsl: 'hsl(218, 40%, 69%)' },
+      livingCoral:  { pantoneCode: 'PANTONE 16-1546 TCX', pantoneName: 'Living Coral',   hex: '#FF6F61', hsl: 'hsl(5, 100%, 69%)' },
+      niagara:      { pantoneCode: 'PANTONE 17-4123 TCX', pantoneName: 'Niagara',        hex: '#5487A4', hsl: 'hsl(202, 32%, 49%)' },
+    };
 
-      // 2028 Next-Year Forecast (Evolving forward from 2027's Aqua Splash)
-      if (is2028) {
-        return {
-          evolutionRuleTitle: '2026 Cloud Dancer & 2027 Aqua Splash → 2028 Mineral Equilibrium',
-          evolutionExplanation: `Following 2026's quiet Cloud Dancer white and 2027's luminous Aqua Splash, ${targetYear} (${seasonCycle} • ${marketFocus}) deepens aquatic brightness into grounded mineral-botanical greens and deep fjord teals.`,
-          macroColor: {
-            pantoneCode: isEco ? 'PANTONE 18-0135 TCX' : 'PANTONE 18-5616 TCX',
-            pantoneName: isEco ? 'Treetop Botanical' : 'Balsam Mineral',
-            hex: isEco ? '#476A30' : '#576664',
-            hsl: isEco ? 'hsl(96, 38%, 30%)' : 'hsl(172, 8%, 37%)',
-            rationale: `Forecasting beyond 2027's bright Aqua Splash (14-4812 TCX), ${targetYear} (${seasonCycle} • ${marketFocus}) deepens aquatic brightness into grounded mineral-botanical greens—balancing digital clarity with tactile natural fibers.`,
-          },
-          maleAdults: [
-            {
-              pantoneCode: 'PANTONE 19-4914 TCX',
-              pantoneName: 'Deep Fjord Teal',
-              hex: '#18454B',
-              hsl: 'hsl(187, 52%, 19%)',
-              garmentUse: 'Structured wool overcoats, technical field jackets, and selvedge denim',
-              trendInsight: 'Evolves 2027 aquatic blues into deeper architectural menswear tailoring.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-0928 TCX',
-              pantoneName: 'Warm Limestone',
-              hex: '#AF9483',
-              hsl: 'hsl(23, 21%, 60%)',
-              garmentUse: 'Brushed cotton overshirts, relaxed linen trousers, and suede loafers',
-              trendInsight: 'Anchors quiet-luxury neutral layering across trans-seasonal wardrobes.',
-            },
-            {
-              pantoneCode: 'PANTONE 18-0935 TCX',
-              pantoneName: 'Buckthorn Ochre',
-              hex: '#A76F1F',
-              hsl: 'hsl(35, 69%, 39%)',
-              garmentUse: 'Ribbed merino knitwear, utility workwear accents, and leather goods',
-              trendInsight: 'Injects heritage warmth into utilitarian menswear silhouettes.',
-            },
-          ],
-          femaleAdults: [
-            {
-              pantoneCode: 'PANTONE 18-1750 TCX',
-              pantoneName: 'Velvet Crimson',
-              hex: '#BB2649',
-              hsl: 'hsl(346, 66%, 44%)',
-              garmentUse: 'Draped silk eveningwear, sculptural blazers, and statement knit sets',
-              trendInsight: 'Deepens 2027 Hibiscus red into an opulent 2028 evening focal point.',
-            },
-            {
-              pantoneCode: 'PANTONE 13-4405 TCX',
-              pantoneName: 'Glacier Skyway',
-              hex: '#ADBED3',
-              hsl: 'hsl(213, 30%, 75%)',
-              garmentUse: 'Crisp poplin shirting, sheer organza overlays, and fluid suiting',
-              trendInsight: 'Provides an airy, silver-blue counterbalance to grounded earth tones.',
-            },
-            {
-              pantoneCode: 'PANTONE 19-1220 TCX',
-              pantoneName: 'Roasted Espresso',
-              hex: '#54392D',
-              hsl: 'hsl(18, 30%, 25%)',
-              garmentUse: 'Monochrome leather trench coats, cashmere columns, and woven bags',
-              trendInsight: 'Grounds 2028 outerwear as a rich dark-brown alternative to black.',
-            },
-          ],
-          kids: [
-            {
-              pantoneCode: 'PANTONE 15-1247 TCX',
-              pantoneName: 'Sunburst Tangerine',
-              hex: '#F88F58',
-              hsl: 'hsl(21, 92%, 66%)',
-              garmentUse: 'Organic fleece hoodies, waterproof rain shells, and activewear sets',
-              trendInsight: 'Carries forward 2027 Dragon Fire citrus energy in softer everyday fleece.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-5815 TCX',
-              pantoneName: 'Sprout Jadeite',
-              hex: '#5DB996',
-              hsl: 'hsl(157, 39%, 55%)',
-              garmentUse: 'Stretch corduroy dungarees, striped jersey tees, and sneakers',
-              trendInsight: 'Gender-neutral botanical green bridging playfulness and nature.',
-            },
-            {
-              pantoneCode: 'PANTONE 13-0647 TCX',
-              pantoneName: 'Solaris Butter',
-              hex: '#F5DF4D',
-              hsl: 'hsl(52, 89%, 63%)',
-              garmentUse: 'Quilted gilets, knit cardigans, and color-blocked backpacks',
-              trendInsight: 'Uplifting warm yellow pairs effortlessly with denim and botanical greens.',
-            },
-          ],
-        };
-      }
-
-      // 2027 Spring / Summer Official NYFW Pantone Fashion Color Trend Report Edition
-      if (isSS) {
-        return {
-          evolutionRuleTitle: '2026 Cloud Dancer & Serenity Mist → 2027 NYFW Aquatic Clarity',
-          evolutionExplanation: 'Moving beyond 2026’s muted neutrals, Pantone’s official 2027 Spring/Summer report infuses crisp waterborne clarity through Aqua Splash (14-4812 TCX) and Waterfall alongside sun-lit Anise Flower and Langoustino.',
-          macroColor: {
-            pantoneCode: 'PANTONE 14-4812 TCX',
-            pantoneName: 'Aqua Splash',
-            hex: '#85CED1',
-            hsl: 'hsl(182, 45%, 67%)',
-            rationale: `Published as Pantone's 2027 Color of the Year alongside the NYFW Spring/Summer 2027 report (${marketFocus}), PANTONE 14-4812 TCX Aqua Splash pairs seamlessly with Waterfall and Anise Flower for breezy coastal tailoring.`,
-          },
-          maleAdults: [
-            {
-              pantoneCode: 'PANTONE 19-4150 TCX',
-              pantoneName: 'Princess Blue',
-              hex: '#00539C',
-              hsl: 'hsl(208, 100%, 31%)',
-              garmentUse: 'Unstructured cotton blazers, crisp poplin shirts, and tailored shorts',
-              trendInsight: 'Headline regal blue from the official NYFW Spring/Summer 2027 Pantone report.',
-            },
-            {
-              pantoneCode: 'PANTONE 11-0105 TCX',
-              pantoneName: 'Antique White',
-              hex: '#EDE6D6',
-              hsl: 'hsl(42, 37%, 88%)',
-              garmentUse: 'Open-weave linen resort shirts, pleated trousers, and canvas sneakers',
-              trendInsight: 'Official 2027 Seasonless Core warm off-white replacing stark optic white.',
-            },
-            {
-              pantoneCode: 'PANTONE 15-0326 TCX',
-              pantoneName: 'Tarragon',
-              hex: '#8E9B77',
-              hsl: 'hsl(82, 15%, 54%)',
-              garmentUse: 'Lightweight nylon windbreakers, utility chinos, and overshirts',
-              trendInsight: 'Official 2027 Seasonless Core herbal green bringing calm natural balance.',
-            },
-          ],
-          femaleAdults: [
-            {
-              pantoneCode: 'PANTONE 15-5516 TCX',
-              pantoneName: 'Waterfall',
-              hex: '#4AB3B5',
-              hsl: 'hsl(181, 43%, 50%)',
-              garmentUse: 'Bias-cut silk slip dresses, fluid wide-leg suiting, and resort swimwear',
-              trendInsight: 'Official NYFW Spring/Summer 2027 blue-green companion to Aqua Splash.',
-            },
-            {
-              pantoneCode: 'PANTONE 12-0717 TCX',
-              pantoneName: 'Anise Flower',
-              hex: '#EFE6B8',
-              hsl: 'hsl(50, 62%, 83%)',
-              garmentUse: 'Sheer organza blouses, lightweight knit cardigans, and summer dresses',
-              trendInsight: 'Official NYFW SS27 delicate botanical yellow with airy luminosity.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-1440 TCX',
-              pantoneName: 'Langoustino',
-              hex: '#E87A5D',
-              hsl: 'hsl(12, 75%, 64%)',
-              garmentUse: 'Sculptural knit tops, statement sandals, and warm-weather occasionwear',
-              trendInsight: 'Official NYFW SS27 sun-kissed coral adding warmth against aquatic blues.',
-            },
-          ],
-          kids: [
-            {
-              pantoneCode: 'PANTONE 12-0435 TCX',
-              pantoneName: 'Daiquiri Green',
-              hex: '#C5E17A',
-              hsl: 'hsl(76, 63%, 68%)',
-              garmentUse: 'Organic cotton jersey tees, sunhats, and lightweight play sets',
-              trendInsight: 'Official NYFW SS27 fresh lime-citrus shade built for energetic kidswear.',
-            },
-            {
-              pantoneCode: 'PANTONE 15-1910 TCX',
-              pantoneName: 'Rosy Future',
-              hex: '#F19CB2',
-              hsl: 'hsl(344, 75%, 78%)',
-              garmentUse: 'Muslin rompers, ribbed leggings, and embroidered denim jackets',
-              trendInsight: 'Official NYFW SS27 optimistic pink celebrating joy and playfulness.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-1460 TCX',
-              pantoneName: 'Dragon Fire',
-              hex: '#F26627',
-              hsl: 'hsl(19, 89%, 55%)',
-              garmentUse: 'Waterproof windbreakers, swimwear capsules, and color-blocked sneakers',
-              trendInsight: 'Official NYFW SS27 high-visibility orange for active outdoor adventures.',
-            },
-          ],
-        };
-      }
-
-      // 2027 Autumn / Winter & Luxury Couture Edition (Grounded by Official 2027 Pantone Report)
-      if (isAW || isLuxury) {
-        return {
-          evolutionRuleTitle: '2026 Mocha Mousse → 2027 Chili Pepper, Blue Indigo & Aqua Splash',
-          evolutionExplanation: 'For Autumn/Winter 2027, Pantone pairs the luminous chill of Aqua Splash (14-4812 TCX) with Seasonless Core Blue Indigo, warm Arrowwood spice, and opulent Chili Pepper crimson.',
-          macroColor: {
-            pantoneCode: 'PANTONE 14-4812 TCX',
-            pantoneName: 'Aqua Splash',
-            hex: '#85CED1',
-            hsl: 'hsl(182, 45%, 67%)',
-            rationale: `In Pantone's official 2027 palette system for ${seasonCycle} (${marketFocus}), PANTONE 14-4812 TCX Aqua Splash acts as a luminous winter-glass accent against deep Blue Indigo, Chili Pepper crimson, and warm Arrowwood ochre.`,
-          },
-          maleAdults: [
-            {
-              pantoneCode: 'PANTONE 19-3928 TCX',
-              pantoneName: 'Blue Indigo',
-              hex: '#2D3856',
-              hsl: 'hsl(224, 31%, 26%)',
-              garmentUse: 'Double-breasted wool overcoats, selvedge denim, and merino knitwear',
-              trendInsight: 'Official 2027 Seasonless Core deep ink-indigo anchoring cold-weather tailoring.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-2901 TCX',
-              pantoneName: 'Dolphin',
-              hex: '#8A8D8F',
-              hsl: 'hsl(204, 2%, 55%)',
-              garmentUse: 'Brushed flannel trousers, structured blazers, and cashmere scarves',
-              trendInsight: 'Official 2027 Seasonless Core architectural slate-gray neutral.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-0954 TCX',
-              pantoneName: 'Arrowwood',
-              hex: '#C6923A',
-              hsl: 'hsl(38, 56%, 50%)',
-              garmentUse: 'Suede overshirts, heavy-gauge fisherman knits, and leather accessories',
-              trendInsight: 'Official 2027 Seasonless Core golden-amber spice warming dark winter coats.',
-            },
-          ],
-          femaleAdults: [
-            {
-              pantoneCode: 'PANTONE 19-1557 TCX',
-              pantoneName: 'Chili Pepper',
-              hex: '#9B1B30',
-              hsl: 'hsl(350, 70%, 36%)',
-              garmentUse: 'Velvet evening tailoring, silk midi skirts, and structured leather bags',
-              trendInsight: 'Official 2027 Pantone rich crimson-red leading autumn/winter statement looks.',
-            },
-            {
-              pantoneCode: 'PANTONE 15-3615 TCX',
-              pantoneName: 'Lavender Oil',
-              hex: '#B4A4C8',
-              hsl: 'hsl(267, 25%, 71%)',
-              garmentUse: 'Mohair sweaters, draped jersey dresses, and soft winter knit sets',
-              trendInsight: 'Official 2027 Pantone herbal lavender softening heavy cold-weather textures.',
-            },
-            {
-              pantoneCode: 'PANTONE 11-0105 TCX',
-              pantoneName: 'Antique White',
-              hex: '#EDE6D6',
-              hsl: 'hsl(42, 37%, 88%)',
-              garmentUse: 'Belted wool wrap coats, ribbed turtleneck columns, and shearling trim',
-              trendInsight: 'Official 2027 Seasonless Core winter cream for quiet-luxury monochrome dressing.',
-            },
-          ],
-          kids: [
-            {
-              pantoneCode: 'PANTONE 16-1460 TCX',
-              pantoneName: 'Dragon Fire',
-              hex: '#F26627',
-              hsl: 'hsl(19, 89%, 55%)',
-              garmentUse: 'Quilted puffer jackets, fleece pullovers, and knit beanies',
-              trendInsight: 'Official 2027 Pantone vibrant orange keeping winter kidswear warm and visible.',
-            },
-            {
-              pantoneCode: 'PANTONE 19-4150 TCX',
-              pantoneName: 'Princess Blue',
-              hex: '#00539C',
-              hsl: 'hsl(208, 100%, 31%)',
-              garmentUse: 'Stretch corduroy dungarees, brushed flannel shirts, and insulated parkas',
-              trendInsight: 'Official 2027 Pantone bold royal blue engineered for durable schoolwear.',
-            },
-            {
-              pantoneCode: 'PANTONE 16-0954 TCX',
-              pantoneName: 'Arrowwood',
-              hex: '#C6923A',
-              hsl: 'hsl(38, 56%, 50%)',
-              garmentUse: 'Sherpa-lined vests, striped rugby shirts, and winter boots',
-              trendInsight: 'Official 2027 Seasonless Core golden-honey hue for everyday practicality.',
-            },
-          ],
-        };
-      }
-
-      // Default: 2027 Full Year / Cross-Season Official Published Pantone Edition
+    function makeSwatch(key, garmentUse, trendInsight) {
       return {
-        evolutionRuleTitle: '2026 Cloud Dancer Neutrality → 2027 Aqua Splash Rejuvenation',
-        evolutionExplanation: 'After 2026’s serene Cloud Dancer (11-4201 TCX) and Mocha Mousse grounded global wardrobes, Pantone’s official 2027 Color of the Year—PANTONE 14-4812 TCX Aqua Splash—introduces crisp, waterborne optimism balanced by Tarragon and Blue Indigo.',
-        macroColor: {
-          pantoneCode: 'PANTONE 14-4812 TCX',
-          pantoneName: isStreet ? 'Aqua Splash (Digital Pulse)' : 'Aqua Splash',
-          hex: '#85CED1',
-          hsl: 'hsl(182, 45%, 67%)',
-          rationale: `Officially published by the Pantone Color Institute as the 2027 Color of the Year, PANTONE 14-4812 TCX Aqua Splash is a waterborne blue-green hue that revives and rejuvenates—anchoring ${marketFocus} with fresh optimism after 2026's Cloud Dancer neutral.`,
-        },
-        maleAdults: [
-          {
-            pantoneCode: 'PANTONE 19-4150 TCX',
-            pantoneName: 'Princess Blue',
-            hex: '#00539C',
-            hsl: 'hsl(208, 100%, 31%)',
-            garmentUse: 'Structured wool blazers, crisp poplin shirting, and technical outerwear',
-            trendInsight: 'Headline menswear blue from the official 2027 Pantone Fashion Color Trend Report.',
-          },
-          {
-            pantoneCode: 'PANTONE 15-0326 TCX',
-            pantoneName: 'Tarragon',
-            hex: '#8E9B77',
-            hsl: 'hsl(82, 15%, 54%)',
-            garmentUse: 'Brushed cotton overshirts, relaxed chinos, and utility jackets',
-            trendInsight: 'Official 2027 Seasonless Core botanical green grounding aquatic accents.',
-          },
-          {
-            pantoneCode: 'PANTONE 19-3928 TCX',
-            pantoneName: 'Blue Indigo',
-            hex: '#2D3856',
-            hsl: 'hsl(224, 31%, 26%)',
-            garmentUse: 'Selvedge denim, tailored overcoats, and fine merino knitwear',
-            trendInsight: 'Official 2027 Seasonless Core deep architectural navy for year-round wear.',
-          },
-        ],
-        femaleAdults: [
-          {
-            pantoneCode: 'PANTONE 15-5516 TCX',
-            pantoneName: 'Waterfall',
-            hex: '#4AB3B5',
-            hsl: 'hsl(181, 43%, 50%)',
-            garmentUse: 'Draped silk dresses, fluid wide-leg suiting, and resort knitwear',
-            trendInsight: 'Official 2027 Pantone vibrant blue-green companion to Aqua Splash.',
-          },
-          {
-            pantoneCode: 'PANTONE 18-1762 TCX',
-            pantoneName: 'Hibiscus',
-            hex: '#C82D4B',
-            hsl: 'hsl(348, 63%, 48%)',
-            garmentUse: 'Sculptural blazers, evening occasionwear, and statement leather bags',
-            trendInsight: 'Official 2027 Pantone bold crimson-red providing high-contrast warmth.',
-          },
-          {
-            pantoneCode: 'PANTONE 15-3615 TCX',
-            pantoneName: 'Lavender Oil',
-            hex: '#B4A4C8',
-            hsl: 'hsl(267, 25%, 71%)',
-            garmentUse: 'Sheer organza blouses, soft knit sets, and contemporary tailoring',
-            trendInsight: 'Official 2027 Pantone herbal pastel balancing vivid blues and reds.',
-          },
-        ],
-        kids: [
-          {
-            pantoneCode: 'PANTONE 16-1460 TCX',
-            pantoneName: 'Dragon Fire',
-            hex: '#F26627',
-            hsl: 'hsl(19, 89%, 55%)',
-            garmentUse: 'Organic fleece hoodies, waterproof rain shells, and activewear sets',
-            trendInsight: 'Official 2027 Pantone high-energy orange engineered for playful visibility.',
-          },
-          {
-            pantoneCode: 'PANTONE 12-0435 TCX',
-            pantoneName: 'Daiquiri Green',
-            hex: '#C5E17A',
-            hsl: 'hsl(76, 63%, 68%)',
-            garmentUse: 'Jersey tees, stretch dungarees, and breathable summer sneakers',
-            trendInsight: 'Official 2027 Pantone fresh lime-citrus shade celebrating outdoor play.',
-          },
-          {
-            pantoneCode: 'PANTONE 15-1910 TCX',
-            pantoneName: 'Rosy Future',
-            hex: '#F19CB2',
-            hsl: 'hsl(344, 75%, 78%)',
-            garmentUse: 'Ribbed cotton sets, quilted gilets, and color-blocked backpacks',
-            trendInsight: 'Official 2027 Pantone joyful pink pairing effortlessly with Aqua Splash.',
-          },
-        ],
+        ...SWATCH_CATALOG[key],
+        garmentUse,
+        trendInsight,
       };
+    }
+
+    function buildCuratedForecast(targetYear, seasonCycle, marketFocus) {
+      const seasonKey = seasonCycle.includes('Spring') ? 'ss' : seasonCycle.includes('Autumn') ? 'aw' : 'full';
+      const marketKey = marketFocus.includes('Luxury')
+        ? 'luxury'
+        : marketFocus.includes('Streetwear')
+        ? 'street'
+        : marketFocus.includes('Eco-Conscious')
+        ? 'eco'
+        : 'rtw';
+
+      // Complete 24-cell matrix covering every (Year × Season × Market Direction) combination
+      const MATRIX = {
+        '2027': {
+          full: {
+            rtw: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'Officially published by Pantone for 2027, PANTONE 14-4812 TCX Aqua Splash leads global ready-to-wear with refreshing aquatic clarity balanced by core indigos and botanical greens.' },
+              evoTitle: '2026 Cloud Dancer Neutrality → 2027 Aqua Splash Rejuvenation',
+              evoText: 'Moving forward from 2026’s quiet Cloud Dancer white, 2027 ready-to-wear introduces crisp waterborne Aqua Splash supported by Tarragon and Blue Indigo.',
+              male: [
+                makeSwatch('princessBlue', 'Structured wool blazers, crisp poplin shirting, and chinos', 'Headline menswear blue from the official 2027 Pantone report.'),
+                makeSwatch('tarragon', 'Brushed cotton overshirts, relaxed trousers, and field jackets', 'Official 2027 Seasonless Core herbal green grounding bright blues.'),
+                makeSwatch('blueIndigo', 'Selvedge denim, tailored overcoats, and fine merino knitwear', 'Official 2027 Seasonless Core deep architectural navy.'),
+              ],
+              female: [
+                makeSwatch('waterfall', 'Draped silk dresses, fluid wide-leg suiting, and knit sets', 'Official 2027 vibrant blue-green companion to Aqua Splash.'),
+                makeSwatch('hibiscus', 'Sculptural blazers, occasionwear, and statement leather bags', 'Official 2027 bold crimson-red providing high-contrast warmth.'),
+                makeSwatch('lavenderOil', 'Sheer organza blouses, soft cardigans, and contemporary suiting', 'Official 2027 herbal pastel balancing vivid blues and reds.'),
+              ],
+              kids: [
+                makeSwatch('dragonFire', 'Organic fleece hoodies, rain shells, and activewear sets', 'Official 2027 high-energy orange engineered for playful visibility.'),
+                makeSwatch('daiquiriGreen', 'Jersey tees, stretch dungarees, and summer sneakers', 'Official 2027 fresh lime-citrus shade celebrating outdoor play.'),
+                makeSwatch('rosyFuture', 'Ribbed cotton sets, quilted gilets, and backpacks', 'Official 2027 joyful pink pairing effortlessly with Aqua Splash.'),
+              ],
+            },
+            luxury: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'For 2027 Luxury Runway & Couture, Pantone’s Aqua Splash acts as luminous glass-water radiance paired against opulent Chili Pepper crimson, Antique White silk, and deep Blue Indigo.' },
+              evoTitle: '2026 Mocha Mousse → 2027 Couture Glass-Aqua & Chili Crimson',
+              evoText: 'Luxury houses contrast 2027’s luminous Aqua Splash against dramatic Chili Pepper eveningwear, warm Antique White tailoring, and deep Blue Indigo.',
+              male: [
+                makeSwatch('blueIndigo', 'Double-breasted evening tailoring, silk-wool tuxedos, and cashmere coats', 'Couture ink-indigo anchoring 2027 luxury menswear.'),
+                makeSwatch('antiqueWhite', 'Heavy raw-silk shirts, pleated formal trousers, and suede loafers', 'Official 2027 Seasonless Core ivory elevating resort and evening looks.'),
+                makeSwatch('chiliPepper', 'Velvet dinner jackets, fine-gauge merino knits, and leather goods', 'Rich 2027 crimson accent replacing conventional burgundy.'),
+              ],
+              female: [
+                makeSwatch('chiliPepper', 'Draped satin gowns, structured couture coats, and evening clutches', 'Headline 2027 luxury crimson delivering high-drama elegance.'),
+                makeSwatch('aniseFlower', 'Chiffon pleated dresses, brocade jackets, and silk blouses', 'Official 2027 luminous botanical cream-yellow for runway fluidity.'),
+                makeSwatch('waterfall', 'Liquid-satin slip dresses and jewel-toned resort capsules', 'Rich aquatic teal bridging day-to-evening luxury collections.'),
+              ],
+              kids: [
+                makeSwatch('princessBlue', 'Tailored wool coats, crisp Oxford shirts, and knit cardigans', 'Heritage royal blue tailored for elevated occasion kidswear.'),
+                makeSwatch('rosyFuture', 'Embroidered tulle dresses, cashmere sweaters, and velvet flats', 'Soft couture blush from the official 2027 Pantone palette.'),
+                makeSwatch('arrowwood', 'Corduroy blazers, shearling-trimmed coats, and leather boots', 'Official 2027 Seasonless Core golden-amber spice.'),
+              ],
+            },
+            street: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'In 2027 Streetwear, Denim & Activewear, Aqua Splash energizes technical nylon shells, washed indigo denim, and high-impact Dragon Fire color-blocking.' },
+              evoTitle: '2026 Earth Utility → 2027 High-Voltage Aquatic Streetwear',
+              evoText: 'Streetwear and performance labels pair 2027’s Aqua Splash with electric Princess Blue, Dragon Fire accents, and washed Dolphin slate.',
+              male: [
+                makeSwatch('princessBlue', 'Ripstop windbreakers, heavyweight hoodies, and technical cargos', 'High-saturation cobalt-royal dominating 2027 street capsules.'),
+                makeSwatch('dragonFire', 'Puffer vests, sneaker overlays, and graphic jersey outerwear', 'Official 2027 adrenaline orange engineered for street visibility.'),
+                makeSwatch('dolphin', 'Acid-wash denim, fleece joggers, and utility crossbody bags', 'Official 2027 Seasonless Core concrete-slate neutral.'),
+              ],
+              female: [
+                makeSwatch('waterfall', 'Seamless active sets, cropped track jackets, and nylon parkas', 'Aquatic turquoise energizing 2027 athleisure silhouettes.'),
+                makeSwatch('daiquiriGreen', 'Mesh layering tops, technical sneakers, and statement bombers', 'Official 2027 acid-lime accent built for youth street culture.'),
+                makeSwatch('blueIndigo', 'Baggy raw-denim jeans, utility corsets, and oversized varsity jackets', 'Deep indigo denim anchor balancing neon botanical brights.'),
+              ],
+              kids: [
+                makeSwatch('dragonFire', 'Color-blocked tracksuits, waterproof shells, and skate sneakers', 'High-visibility 2027 orange built for active youth streetwear.'),
+                makeSwatch('waterfall', 'Graphic hoodies, technical shorts, and breathable mesh tees', 'Vibrant aquatic cyan bridging sport and everyday play.'),
+                makeSwatch('daiquiriGreen', 'Fleece pullovers, bucket hats, and sport backpacks', 'Energetic citrus-lime hue for unisex youth collections.'),
+              ],
+            },
+            eco: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'For 2027 Eco-Conscious & Natural Dye Textiles, Aqua Splash evokes clean mineral springs—harmonizing with unbleached Antique White, herbal Tarragon, and warm Arrowwood.' },
+              evoTitle: '2026 Raw Neutrality → 2027 Mineral Spring & Botanical Dye',
+              evoText: 'Sustainable collections pair 2027’s clean-water Aqua Splash with unbleached Antique White, plant-derived Tarragon, and earth-mineral Dolphin.',
+              male: [
+                makeSwatch('tarragon', 'Hemp-cotton chore jackets, organic twill trousers, and knit polos', 'Official 2027 herbal sage reflecting low-impact botanical dyes.'),
+                makeSwatch('antiqueWhite', 'Undyed linen shirts, raw organic denim, and canvas espadrilles', 'Zero-bleach natural ivory from the 2027 Seasonless Core.'),
+                makeSwatch('dolphin', 'Recycled wool overshirts, mineral-washed tees, and utility bags', 'Mineral slate neutral derived from earth-pigment wash processes.'),
+              ],
+              female: [
+                makeSwatch('aniseFlower', 'Organic linen wrap dresses, raw silk tops, and woven totes', 'Sun-warmed botanical cream evoking chamomile and natural fibers.'),
+                makeSwatch('langoustino', 'Terracotta-dyed gauze blouses, knit sets, and relaxed trousers', 'Official 2027 warm coral-clay shade suited to natural pigments.'),
+                makeSwatch('tarragon', 'Tencel trench coats, ribbed organic tops, and fluid skirts', 'Calming leaf-green anchoring sustainable trans-seasonal wardrobes.'),
+              ],
+              kids: [
+                makeSwatch('daiquiriGreen', 'Organic jersey rompers, muslin swaddles, and soft playwear', 'Fresh sprout-green celebrating nature-first childrenswear.'),
+                makeSwatch('aniseFlower', 'Unbleached cotton knitwear, sunhats, and quilted vests', 'Gentle botanical buttercream soft on sensitive skin.'),
+                makeSwatch('waterfall', 'Recycled-nylon rainwear, terry beach sets, and canvas shoes', 'Clean ocean-inspired blue-green for eco-conscious kids capsules.'),
+              ],
+            },
+          },
+          ss: {
+            rtw: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'For 2027 Spring/Summer Ready-to-Wear, Pantone’s Aqua Splash and NYFW SS27 Waterfall lead breezy coastal tailoring, crisp poplins, and sun-lit resort separates.' },
+              evoTitle: '2026 Serenity Mist → 2027 NYFW Spring/Summer Aquatic Clarity',
+              evoText: 'Pantone’s official NYFW Spring/Summer 2027 report elevates crisp aquatic blues alongside airy Anise Flower yellow and warm Langoustino coral.',
+              male: [
+                makeSwatch('princessBlue', 'Unstructured cotton blazers, poplin shirts, and tailored shorts', 'Headline regal blue from the official NYFW SS27 Pantone report.'),
+                makeSwatch('antiqueWhite', 'Open-weave linen resort shirts, pleated trousers, and loafers', 'Official 2027 Seasonless Core warm off-white for summer tailoring.'),
+                makeSwatch('tarragon', 'Lightweight nylon windbreakers, utility chinos, and overshirts', 'Official 2027 herbal green bringing calm warm-weather balance.'),
+              ],
+              female: [
+                makeSwatch('waterfall', 'Bias-cut silk slip dresses, fluid suiting, and resort swimwear', 'Official NYFW Spring/Summer 2027 blue-green companion to Aqua Splash.'),
+                makeSwatch('aniseFlower', 'Sheer organza blouses, lightweight cardigans, and summer dresses', 'Official NYFW SS27 delicate botanical yellow with airy luminosity.'),
+                makeSwatch('langoustino', 'Sculptural knit tops, statement sandals, and occasion dresses', 'Official NYFW SS27 sun-kissed coral adding warmth to aquatic blues.'),
+              ],
+              kids: [
+                makeSwatch('daiquiriGreen', 'Organic cotton jersey tees, sunhats, and lightweight play sets', 'Official NYFW SS27 fresh lime-citrus built for summer energy.'),
+                makeSwatch('rosyFuture', 'Muslin rompers, ribbed leggings, and embroidered denim jackets', 'Official NYFW SS27 optimistic pink celebrating warm-weather play.'),
+                makeSwatch('dragonFire', 'Waterproof windbreakers, swimwear capsules, and sport sandals', 'Official NYFW SS27 high-visibility orange for outdoor adventures.'),
+              ],
+            },
+            luxury: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'In 2027 Spring/Summer Luxury Couture, Aqua Splash illuminates sheer organzas and liquid silks alongside Anise Flower, Hibiscus, and crisp Antique White.' },
+              evoTitle: '2026 Quiet Cream → 2027 Riviera Silk & Botanical Couture',
+              evoText: 'Spring/Summer 2027 couture pairs luminous Aqua Splash with Riviera Anise Flower, vibrant Hibiscus, and tailored Antique White.',
+              male: [
+                makeSwatch('antiqueWhite', 'Double-breasted linen suits, silk knit polos, and suede driving shoes', 'Sun-drenched couture ivory anchoring summer formalwear.'),
+                makeSwatch('waterfall', 'Lightweight silk-cotton blazers, resort shirts, and tailored trousers', 'Refined Riviera turquoise elevating warm-weather menswear.'),
+                makeSwatch('blueIndigo', 'Crisp evening blazers, fine-knit sweaters, and woven leather belts', 'Deep nautical indigo grounding light summer neutrals.'),
+              ],
+              female: [
+                makeSwatch('aniseFlower', 'Pleated chiffon gowns, embroidered linen jackets, and silk scarves', 'Luminous 2027 couture yellow flattering sun-kissed skin.'),
+                makeSwatch('hibiscus', 'Draped evening dresses, structured clutches, and satin heels', 'Official NYFW SS27 exotic crimson-pink for resort glamour.'),
+                makeSwatch('waterfall', 'Liquid-satin kaftans, tailored resort suiting, and swimwear', 'Translucent pool-blue echoing Aqua Splash in luxury fabrics.'),
+              ],
+              kids: [
+                makeSwatch('rosyFuture', 'Smocked cotton dresses, linen blazers, and woven sunhats', 'Delicate 2027 petal pink for warm-weather celebration wear.'),
+                makeSwatch('aniseFlower', 'Linen button-downs, pleated shorts, and soft knit cardigans', 'Airy pastel yellow bringing Riviera charm to kidswear.'),
+                makeSwatch('princessBlue', 'Nautical striped knits, tailored shorts, and canvas espadrilles', 'Crisp coastal blue anchoring luxury children’s resort capsules.'),
+              ],
+            },
+            street: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'For 2027 Spring/Summer Streetwear & Activewear, Aqua Splash drives translucent ripstop shells, retro court sneakers, and high-voltage Daiquiri Green accents.' },
+              evoTitle: '2026 Washed Slate → 2027 Neo-Court & Aquatic Activewear',
+              evoText: 'Summer 2027 streetwear energizes Aqua Splash with electric Daiquiri Green, Dragon Fire graphics, and crisp Antique White fleece.',
+              male: [
+                makeSwatch('waterfall', 'Nylon track shorts, lightweight anoraks, and mesh jerseys', 'High-energy aquatic cyan built for summer street and sport.'),
+                makeSwatch('dragonFire', 'Graphic tees, technical sandals, and translucent wind shells', 'Bold citrus-orange focal point from the NYFW SS27 report.'),
+                makeSwatch('antiqueWhite', 'Heavyweight French terry shorts, crew socks, and canvas sneakers', 'Clean off-white base letting neon summer pigments pop.'),
+              ],
+              female: [
+                makeSwatch('daiquiriGreen', 'Ribbed active sets, cropped windbreakers, and sport sunglasses', 'Electric lime-green leading 2027 summer athleisure.'),
+                makeSwatch('langoustino', 'Seamless bodysuits, nylon cargo skirts, and retro runners', 'Sun-bleached coral-orange bridging beach and street style.'),
+                makeSwatch('princessBlue', 'Oversized poplin shirts, denim shorts, and varsity caps', 'Crisp cobalt-royal anchoring vibrant summer brights.'),
+              ],
+              kids: [
+                makeSwatch('dragonFire', 'UV-protective rashguards, skate shorts, and sport caps', 'High-visibility summer orange for active outdoor play.'),
+                makeSwatch('daiquiriGreen', 'Tie-dye jersey tees, lightweight joggers, and slip-on sneakers', 'Playful lime-citrus tone built for energetic summer days.'),
+                makeSwatch('princessBlue', 'Denim overalls, striped polo shirts, and waterproof backpacks', 'Durable primary blue balancing bright neon accents.'),
+              ],
+            },
+            eco: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'In 2027 Spring/Summer Eco-Conscious Textiles, Aqua Splash represents clean coastal waters—paired with unbleached Antique White, herbal Tarragon, and clay Langoustino.' },
+              evoTitle: '2026 Unbleached Linen → 2027 Coastal Botanical & Clay Dyes',
+              evoText: 'Eco-forward SS27 collections celebrate water-saving mineral dyes in Aqua Splash, Tarragon leaf, and sun-baked Langoustino.',
+              male: [
+                makeSwatch('tarragon', 'Organic hemp-linen shirts, relaxed drawstring trousers, and caps', 'Plant-dyed sage green ideal for breathable summer weaves.'),
+                makeSwatch('antiqueWhite', 'Raw unbleached cotton tees, open-knit sweaters, and espadrilles', 'Zero-dye natural cream reducing water and chemical footprint.'),
+                makeSwatch('waterfall', 'Mineral-washed organic twill shorts and lightweight overshirts', 'Clean river-blue tone inspired by natural indigo-mineral baths.'),
+              ],
+              female: [
+                makeSwatch('aniseFlower', 'Botanical-dyed linen sundresses, crochet tops, and straw hats', 'Chamomile-inspired pale yellow crafted for airy summer silhouettes.'),
+                makeSwatch('langoustino', 'Terracotta-washed gauze skirts, wrap tops, and woven sandals', 'Warm earth-coral shade derived from natural madder-root tones.'),
+                makeSwatch('tarragon', 'Organic cotton jumpsuits, fluid trousers, and tote bags', 'Grounded herbal green balancing warm sun-baked pastels.'),
+              ],
+              kids: [
+                makeSwatch('daiquiriGreen', 'GOTS-certified organic rompers, sunhats, and soft shorts', 'Fresh meadow-lime tone celebrating outdoor discovery.'),
+                makeSwatch('rosyFuture', 'Hibiscus-petal dyed muslin dresses and ribbed cotton sets', 'Gentle botanical blush soft and breathable for summer.'),
+                makeSwatch('antiqueWhite', 'Unbleached organic waffle sets, cardigans, and canvas shoes', 'Pure, dye-free comfort for sensitive skin.'),
+              ],
+            },
+          },
+          aw: {
+            rtw: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'For 2027 Autumn/Winter Ready-to-Wear, Pantone pairs the glacial clarity of Aqua Splash with deep Blue Indigo, warm Arrowwood spice, and rich Chili Pepper.' },
+              evoTitle: '2026 Mocha Mousse → 2027 Chili Pepper, Blue Indigo & Glacial Aqua',
+              evoText: 'Autumn/Winter 2027 contrasts luminous Aqua Splash against cold-weather Seasonless Core Blue Indigo, Dolphin slate, and Chili Pepper crimson.',
+              male: [
+                makeSwatch('blueIndigo', 'Double-breasted wool overcoats, selvedge denim, and merino knits', 'Official 2027 Seasonless Core deep ink-indigo for winter tailoring.'),
+                makeSwatch('dolphin', 'Brushed flannel trousers, structured blazers, and cashmere scarves', 'Official 2027 Seasonless Core architectural slate-gray neutral.'),
+                makeSwatch('arrowwood', 'Suede overshirts, heavy-gauge fisherman knits, and leather boots', 'Official 2027 Seasonless Core golden-amber spice warming winter coats.'),
+              ],
+              female: [
+                makeSwatch('chiliPepper', 'Velvet evening tailoring, silk midi skirts, and structured bags', 'Official 2027 rich crimson-red leading autumn/winter statement looks.'),
+                makeSwatch('lavenderOil', 'Mohair sweaters, draped jersey dresses, and soft winter knit sets', 'Official 2027 herbal lavender softening heavy cold-weather textures.'),
+                makeSwatch('antiqueWhite', 'Belted wool wrap coats, ribbed turtleneck columns, and shearling', 'Official 2027 Seasonless Core winter cream for tonal dressing.'),
+              ],
+              kids: [
+                makeSwatch('dragonFire', 'Quilted puffer jackets, fleece pullovers, and knit beanies', 'Official 2027 vibrant orange keeping winter kidswear warm and visible.'),
+                makeSwatch('princessBlue', 'Stretch corduroy dungarees, flannel shirts, and insulated parkas', 'Official 2027 bold royal blue engineered for durable schoolwear.'),
+                makeSwatch('arrowwood', 'Sherpa-lined vests, striped rugby shirts, and winter boots', 'Official 2027 Seasonless Core golden-honey hue for everyday wear.'),
+              ],
+            },
+            luxury: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'In 2027 Autumn/Winter Luxury Couture, Aqua Splash acts as an icy-jewel accent illuminating deep Chili Pepper velvet, Blue Indigo cashmere, and Hibiscus silk.' },
+              evoTitle: '2026 Dark Espresso → 2027 Imperial Crimson & Winter Glass Aqua',
+              evoText: 'Luxury AW27 ateliers pair crystalline Aqua Splash accents with opulent Chili Pepper, Hibiscus, and midnight Blue Indigo.',
+              male: [
+                makeSwatch('blueIndigo', 'Cashmere-blend trench coats, tailored wool suits, and silk ties', 'Midnight indigo serving as the cornerstone of winter luxury tailoring.'),
+                makeSwatch('chiliPepper', 'Bespoke velvet blazers, fine turtleneck knits, and leather gloves', 'Deep spiced crimson adding aristocratic warmth to dark suiting.'),
+                makeSwatch('dolphin', 'Double-faced wool coats, pleated flannel trousers, and suede boots', 'Refined silver-slate neutral for tonal cold-weather layering.'),
+              ],
+              female: [
+                makeSwatch('chiliPepper', 'Floor-length velvet gowns, tailored capes, and crocodile-embossed bags', 'Headline 2027 luxury crimson commanding autumn/winter eveningwear.'),
+                makeSwatch('hibiscus', 'Draped silk blouses, jacquard coats, and statement evening heels', 'Rich berry-magenta jewel tone from the 2027 Pantone report.'),
+                makeSwatch('antiqueWhite', 'Shearling-trimmed coats, cashmere knit dresses, and pearl accessories', 'Luminous winter alabaster providing crisp architectural contrast.'),
+              ],
+              kids: [
+                makeSwatch('princessBlue', 'Wool duffle coats, velvet party suits, and merino sweaters', 'Regal winter blue tailored for formal cold-weather childrenswear.'),
+                makeSwatch('chiliPepper', 'Tartan pleated skirts, knit cardigans, and patent leather shoes', 'Festive deep crimson bringing classic heritage warmth.'),
+                makeSwatch('aniseFlower', 'Faux-fur collared coats, cashmere jumpers, and winter tights', 'Soft champagne-cream elevating holiday and winter kidswear.'),
+              ],
+            },
+            street: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'For 2027 Autumn/Winter Streetwear & Outerwear, Aqua Splash energizes technical down puffers and snow shells alongside Dolphin slate and Dragon Fire.' },
+              evoTitle: '2026 Charcoal Fleece → 2027 Alpine Tech-Aqua & Thermal Orange',
+              evoText: 'AW27 street and outerwear labels fuse glacial Aqua Splash with high-contrast Dragon Fire, Dolphin concrete, and Blue Indigo.',
+              male: [
+                makeSwatch('dolphin', 'Heavyweight boxy hoodies, cargo pants, and matte puffer jackets', 'Industrial concrete-gray anchoring 2027 winter street silhouettes.'),
+                makeSwatch('dragonFire', 'Alpine shell jackets, fleece zip-ups, and high-top sneakers', 'Thermal safety-orange injecting energy into dark winter layers.'),
+                makeSwatch('blueIndigo', 'Raw heavyweight denim, quilted overshirts, and knit beanies', 'Deep workwear indigo built for rugged cold-weather durability.'),
+              ],
+              female: [
+                makeSwatch('hibiscus', 'Cropped down puffers, velour tracksuits, and statement scarves', 'Bold berry-crimson energizing cold-weather streetwear capsules.'),
+                makeSwatch('dolphin', 'Oversized wool bombers, wide-leg sweatpants, and leather boots', 'Urban slate neutral balancing saturated winter statement hues.'),
+                makeSwatch('lavenderOil', 'Brushed fleece sets, quilted totes, and pastel knit balaclavas', 'Frosty herbal lilac bringing a fresh digital twist to winter layers.'),
+              ],
+              kids: [
+                makeSwatch('dragonFire', 'Insulated ski jackets, waterproof mittens, and snow boots', 'High-visibility thermal orange essential for winter outdoor play.'),
+                makeSwatch('daiquiriGreen', 'Fleece-lined hoodies, color-blocked puffers, and knit hats', 'Electric lime accent brightening gray autumn and winter days.'),
+                makeSwatch('blueIndigo', 'Reinforced denim jeans, sherpa jackets, and school backpacks', 'Stain-resistant deep indigo engineered for daily winter wear.'),
+              ],
+            },
+            eco: {
+              macro: { ...SWATCH_CATALOG.aquaSplash, rationale: 'In 2027 Autumn/Winter Eco-Conscious Textiles, Aqua Splash reflects pure glacial ice—grounded by undyed wool Dolphin, herbal Tarragon, and ochre Arrowwood.' },
+              evoTitle: '2026 Raw Wool → 2027 Glacial Mineral & Earth-Ochre Textiles',
+              evoText: 'Sustainable AW27 collections pair glacial Aqua Splash with natural ochre Arrowwood, forest Tarragon, and undyed Dolphin wool.',
+              male: [
+                makeSwatch('tarragon', 'Recycled wool field jackets, organic corduroy pants, and flannel shirts', 'Earthy botanical green anchoring sustainable autumn menswear.'),
+                makeSwatch('arrowwood', 'Vegetable-tanned leather boots, chunky knit sweaters, and overshirts', 'Warm natural ochre-gold derived from plant-based dye traditions.'),
+                makeSwatch('dolphin', 'Undyed Mélange wool coats, organic fleece pullovers, and scarves', 'Natural gray wool blend requiring zero synthetic dye processing.'),
+              ],
+              female: [
+                makeSwatch('arrowwood', 'Alpaca-blend wrap coats, ribbed knit dresses, and suede bags', 'Rich golden-spice neutral bringing warmth to eco-luxury knitwear.'),
+                makeSwatch('tarragon', 'Organic velvet trousers, quilted recycled jackets, and wool knits', 'Calming moss-herb tone bridging autumn and winter collections.'),
+                makeSwatch('antiqueWhite', 'Unbleached cashmere sweaters, wool culottes, and shearling vests', 'Pure natural fleece ivory highlighting tactile sustainable fibers.'),
+              ],
+              kids: [
+                makeSwatch('arrowwood', 'Organic corduroy overalls, wool-blend cardigans, and mittens', 'Warm honey-ochre tone ideal for durable, hand-me-down kidswear.'),
+                makeSwatch('tarragon', 'Recycled-fill puffer vests, organic jersey tees, and joggers', 'Nature-inspired forest sage connecting kids with the outdoors.'),
+                makeSwatch('rosyFuture', 'Plant-dyed merino sweaters, quilted jackets, and knit beanies', 'Soft warm blush adding gentle winter color to organic knits.'),
+              ],
+            },
+          },
+        },
+        '2028': {
+          full: {
+            rtw: {
+              macro: { ...SWATCH_CATALOG.balsamGreen, rationale: 'Forecasting beyond 2027’s bright Aqua Splash, 2028 Ready-to-Wear deepens aquatic brightness into PANTONE 18-5616 TCX Balsam Mineral—a restorative, grounded blue-green.' },
+              evoTitle: '2027 Aqua Splash Brightness → 2028 Balsam Mineral Equilibrium',
+              evoText: 'Following 2027’s luminous Aqua Splash, 2028 ready-to-wear matures into calm Balsam Mineral paired with Deep Fjord Teal and Velvet Crimson.',
+              male: [
+                makeSwatch('deepTeal', 'Structured wool overcoats, technical field jackets, and selvedge denim', 'Evolves 2027 aquatic blues into deeper architectural menswear tailoring.'),
+                makeSwatch('warmTaupe', 'Brushed cotton overshirts, relaxed linen trousers, and suede loafers', 'Anchors quiet-luxury neutral layering across trans-seasonal wardrobes.'),
+                makeSwatch('buckthorn', 'Ribbed merino knitwear, utility workwear accents, and leather goods', 'Injects heritage warmth into utilitarian menswear silhouettes.'),
+              ],
+              female: [
+                makeSwatch('vivaMagenta', 'Draped silk eveningwear, sculptural blazers, and statement knit sets', 'Deepens 2027 Hibiscus red into an opulent 2028 focal point.'),
+                makeSwatch('skyway', 'Crisp poplin shirting, sheer organza overlays, and fluid suiting', 'Provides an airy, silver-blue counterbalance to grounded earth tones.'),
+                makeSwatch('pottingSoil', 'Monochrome leather trench coats, cashmere columns, and woven bags', 'Grounds 2028 outerwear as a rich dark-brown alternative to black.'),
+              ],
+              kids: [
+                makeSwatch('tangerine', 'Organic fleece hoodies, waterproof rain shells, and activewear sets', 'Softens 2027 Dragon Fire into warm, approachable everyday citrus.'),
+                makeSwatch('jadeite', 'Stretch corduroy dungarees, striped jersey tees, and sneakers', 'Gender-neutral botanical green bridging playfulness and nature.'),
+                makeSwatch('illuminating', 'Quilted gilets, knit cardigans, and color-blocked backpacks', 'Uplifting warm yellow pairing effortlessly with denim and greens.'),
+              ],
+            },
+            luxury: {
+              macro: { ...SWATCH_CATALOG.marsala, rationale: 'For 2028 Luxury Runway & Editorial Couture, palettes pivot from 2027’s breezy aquas toward rich, wine-infused PANTONE 18-1438 TCX Marsala and sculptural neutrals.' },
+              evoTitle: '2027 Riviera Aqua → 2028 Marsala Wine & Nocturnal Couture',
+              evoText: 'Luxury houses counterbalance 2027’s light coastal palette with opulent Marsala wine, Dress Blues tailoring, and Ultra Violet eveningwear.',
+              male: [
+                makeSwatch('dressBlues', 'Bespoke double-breasted suits, cashmere overcoats, and silk-wool knits', 'Architectural ink-navy defining 2028 luxury menswear suiting.'),
+                makeSwatch('mochaMousse', 'Suede bomber jackets, pleated flannel trousers, and leather bags', 'Warm roasted neutral elevating tonal luxury layering.'),
+                makeSwatch('rifleGreen', 'Waxed wool coats, structured overshirts, and fine merino turtlenecks', 'Deep heritage olive replacing stark black in couture outerwear.'),
+              ],
+              female: [
+                makeSwatch('marsala', 'Draped velvet gowns, tailored leather trenches, and evening clutches', 'Headline 2028 luxury wine-red radiating understated opulence.'),
+                makeSwatch('warmTaupe', 'Belted cashmere wrap coats, silk columns, and sculpted knitwear', 'Quiet-luxury cashmere neutral balancing rich jewel tones.'),
+                makeSwatch('ultraViolet', 'Pleated evening dresses, mohair coats, and statement accessories', 'Nocturnal amethyst-violet bringing dramatic runway depth.'),
+              ],
+              kids: [
+                makeSwatch('coronadoBlue', 'Tailored wool coats, Oxford shirts, and fine-knit cardigans', 'Refined slate-blue tailored for elevated youth occasionwear.'),
+                makeSwatch('peachFuzz', 'Smocked silk-cotton dresses, cashmere sweaters, and velvet flats', 'Velvety peach-blush softening formal cold-weather kidswear.'),
+                makeSwatch('buckthorn', 'Corduroy blazers, shearling-lined vests, and leather boots', 'Rich amber-gold grounding luxury children’s seasonal capsules.'),
+              ],
+            },
+            street: {
+              macro: { ...SWATCH_CATALOG.veryPeri, rationale: 'In 2028 Streetwear, Denim & Activewear, chromatic energy shifts from 2027’s Aqua Splash into electric, future-facing PANTONE 17-3938 TCX Very Peri periwinkle.' },
+              evoTitle: '2027 Aquatic Cyan → 2028 Digital Periwinkle & Kinetic Tech',
+              evoText: '2028 streetwear evolves 2027’s coastal blues into digital Very Peri violet-blue, Deep Fjord Teal shells, and high-energy Tangerine.',
+              male: [
+                makeSwatch('deepTeal', 'Technical 3-layer shell jackets, cargo pants, and utility vests', 'Dark oceanic teal anchoring 2028 gorpcore and technical street.'),
+                makeSwatch('tangerine', 'Heavyweight graphic hoodies, puffer vests, and retro runners', 'High-visibility citrus punch energizing dark techwear layers.'),
+                makeSwatch('coronadoBlue', 'Washed selvedge denim, boxy work jackets, and fleece joggers', 'Weathered slate-blue tailored for relaxed street denim.'),
+              ],
+              female: [
+                makeSwatch('veryPeri', 'Seamless active sets, cropped nylon bombers, and track pants', 'Digital periwinkle leading 2028 youth and performance capsules.'),
+                makeSwatch('jadeite', 'Mesh layering tops, technical sneakers, and statement bags', 'Fresh mineral-mint accent contrasting saturated violet-blues.'),
+                makeSwatch('dressBlues', 'Baggy raw-denim jeans, utility corsets, and varsity jackets', 'Deep indigo-navy foundation grounding bright futuristic accents.'),
+              ],
+              kids: [
+                makeSwatch('tangerine', 'Color-blocked tracksuits, waterproof shells, and skate shoes', 'Vibrant sunset-orange built for high-energy youth streetwear.'),
+                makeSwatch('jadeite', 'Graphic hoodies, technical shorts, and breathable mesh tees', 'Playful mint-jade bridging sport and everyday comfort.'),
+                makeSwatch('illuminating', 'Fleece pullovers, bucket hats, and sport backpacks', 'Bright solar yellow adding instant optimism to youth layers.'),
+              ],
+            },
+            eco: {
+              macro: { ...SWATCH_CATALOG.treetop, rationale: 'For 2028 Eco-Conscious & Natural Dye Textiles, color direction deepens from 2027’s spring-water Aqua Splash into lush chlorophyll PANTONE 18-0135 TCX Treetop.' },
+              evoTitle: '2027 Mineral Spring → 2028 Deep Forest Chlorophyll & Clay',
+              evoText: 'Sustainable 2028 textiles celebrate regenerative forestry with Treetop green, unbleached Warm Limestone, and earthy Potting Soil.',
+              male: [
+                makeSwatch('rifleGreen', 'Organic hemp-canvas chore coats, recycled wool pants, and knits', 'Deep woodland olive derived from natural botanical dye baths.'),
+                makeSwatch('warmTaupe', 'Undyed linen overshirts, raw organic denim, and suede footwear', 'Zero-bleach earth neutral celebrating natural fiber texture.'),
+                makeSwatch('buckthorn', 'Vegetable-tanned leather goods, ribbed sweaters, and utility bags', 'Warm ochre-gold reflecting sustainable mineral-earth pigments.'),
+              ],
+              female: [
+                makeSwatch('treetop', 'Tencel wrap dresses, organic corduroy suiting, and knit sets', 'Rich forest-canopy green leading 2028 regenerative fashion.'),
+                makeSwatch('warmTaupe', 'Raw silk blouses, fluid wide-leg trousers, and woven totes', 'Soft clay-neutral harmonizing with deep botanical greens.'),
+                makeSwatch('pottingSoil', 'Plant-dyed linen trench coats, ribbed columns, and leather clogs', 'Deep humus-brown grounding sustainable trans-seasonal wardrobes.'),
+              ],
+              kids: [
+                makeSwatch('jadeite', 'GOTS-certified organic rompers, jersey tees, and soft pants', 'Fresh leaf-jade connecting childrenswear with natural ecosystems.'),
+                makeSwatch('illuminating', 'Chamomile-dyed cotton knitwear, sunhats, and quilted vests', 'Sunny botanical yellow crafted for gentle, joyful playwear.'),
+                makeSwatch('tangerine', 'Madder-root dyed fleece hoodies, dungarees, and sneakers', 'Warm natural-clay orange built for durable everyday adventures.'),
+              ],
+            },
+          },
+          ss: {
+            rtw: {
+              macro: { ...SWATCH_CATALOG.aquaSky, rationale: 'For 2028 Spring/Summer Ready-to-Wear, 2027’s vibrant Aqua Splash softens into serene, sun-washed PANTONE 14-4811 TCX Aqua Sky paired with Peach Fuzz and Coronado Blue.' },
+              evoTitle: '2027 Aqua Splash → 2028 Sun-Washed Aqua Sky & Pastel Warmth',
+              evoText: 'Spring/Summer 2028 refines 2027’s crisp aquas into softer Aqua Sky alongside warm Peach Fuzz nectar and coastal Coronado Blue.',
+              male: [
+                makeSwatch('coronadoBlue', 'Unstructured linen blazers, chambray shirts, and tailored chinos', 'Modernizes SS28 menswear tailoring with a sun-faded coastal slate.'),
+                makeSwatch('warmTaupe', 'Open-weave polo knits, relaxed pleated trousers, and loafers', 'Replaces stark white with warm, natural-fiber sand neutrality.'),
+                makeSwatch('greenery', 'Nylon windbreakers, utility shorts, and graphic jersey accents', 'Brings fresh botanical vitality into warm-weather menswear.'),
+              ],
+              female: [
+                makeSwatch('peachFuzz', 'Bias-cut satin slip dresses, chiffon blouses, and cardigans', 'Tactile peach warmth flattering sun-lit skin tones across resortwear.'),
+                makeSwatch('serenity', 'Crisp poplin shirtdresses, fluid wide-leg suiting, and handbags', 'Establishes effortless calm in daytime Spring/Summer womenswear.'),
+                makeSwatch('livingCoral', 'Swimwear capsules, sculptural knit tops, and statement sandals', 'High-energy warm accent anchoring summer occasion collections.'),
+              ],
+              kids: [
+                makeSwatch('illuminating', 'Organic cotton sunhats, jersey tees, and lightweight raincoats', 'Joyful, high-visibility optimism tailored for warm-weather play.'),
+                makeSwatch('blueTurquoise', 'Terrycloth beach sets, rashguards, and breathable canvas shoes', 'Gender-neutral aquatic hue inspired by coastal discovery.'),
+                makeSwatch('peachFuzz', 'Muslin rompers, ribbed leggings, and embroidered denim jackets', 'Softened pastel peach replacing harsh neons in modern kidswear.'),
+              ],
+            },
+            luxury: {
+              macro: { ...SWATCH_CATALOG.peachFuzz, rationale: 'In 2028 Spring/Summer Luxury Couture, ateliers pivot from 2027’s cool aquas to tactile, candlelit PANTONE 13-1023 TCX Peach Fuzz silks and airy Skyway blues.' },
+              evoTitle: '2027 Cool Riviera → 2028 Tactile Peach Silk & Skyway Couture',
+              evoText: 'Luxury SS28 collections embrace warm skin-flattering Peach Fuzz silks contrasted with silver-blue Skyway and crisp Coronado tailoring.',
+              male: [
+                makeSwatch('coronadoBlue', 'Lightweight silk-linen suits, knit polos, and suede loafers', 'Refined coastal slate-blue anchoring summer luxury tailoring.'),
+                makeSwatch('skyway', 'Crisp poplin evening shirts, resort blazers, and silk scarves', 'Airy glacier-blue bringing effortless coolness to summer suiting.'),
+                makeSwatch('mochaMousse', 'Unlined suede jackets, pleated trousers, and woven leather belts', 'Warm espresso-taupe elevating warm-weather luxury accessories.'),
+              ],
+              female: [
+                makeSwatch('peachFuzz', 'Draped silk-chiffon gowns, cashmere shawls, and satin heels', 'Headline 2028 couture pastel radiating soft romantic luxury.'),
+                makeSwatch('skyway', 'Tailored organza blouses, fluid trousers, and structured bags', 'Luminous pale blue balancing warm peach and coral tones.'),
+                makeSwatch('vivaMagenta', 'Evening cocktail dresses, embroidered jackets, and statement jewelry', 'Rich berry-crimson jewel accent for summer gala collections.'),
+              ],
+              kids: [
+                makeSwatch('serenity', 'Smocked linen dresses, tailored blazers, and woven sunhats', 'Calm periwinkle-blue tailored for luxury youth resortwear.'),
+                makeSwatch('peachFuzz', 'Organic cashmere cardigans, pleated shorts, and soft flats', 'Delicate pastel peach bringing couture softness to kidswear.'),
+                makeSwatch('illuminating', 'Linen button-downs, striped knits, and canvas espadrilles', 'Sun-drenched yellow adding cheerful Riviera polish.'),
+              ],
+            },
+            street: {
+              macro: { ...SWATCH_CATALOG.blueTurquoise, rationale: 'For 2028 Spring/Summer Streetwear & Activewear, 2027’s Aqua Splash evolves into saturated, pool-side PANTONE 15-5217 TCX Blue Turquoise and electric Greenery.' },
+              evoTitle: '2027 Coastal Cyan → 2028 Kinetic Blue Turquoise & Solar Court',
+              evoText: 'Summer 2028 streetwear pairs vibrant Blue Turquoise technical nylon with Greenery court accents and Living Coral sneakers.',
+              male: [
+                makeSwatch('blueTurquoise', 'Lightweight ripstop anoraks, mesh shorts, and graphic tees', 'High-chroma tropical turquoise built for summer street and sport.'),
+                makeSwatch('greenery', 'Retro track jackets, technical caps, and court sneakers', 'Fresh botanical lime injecting energy into athletic capsules.'),
+                makeSwatch('coronadoBlue', 'Washed denim carpenter shorts, boxy tees, and crossbody bags', 'Weathered slate-blue grounding vibrant summer brights.'),
+              ],
+              female: [
+                makeSwatch('livingCoral', 'Seamless activewear sets, cropped windbreakers, and runners', 'High-impact warm coral leading 2028 summer athleisure.'),
+                makeSwatch('blueTurquoise', 'Nylon cargo skirts, oversized poplin shirts, and sport bags', 'Vibrant pool-blue bridging beach and city streetwear.'),
+                makeSwatch('veryPeri', 'Ribbed tank tops, tinted sunglasses, and retro platform sneakers', 'Digital periwinkle adding futuristic contrast to warm corals.'),
+              ],
+              kids: [
+                makeSwatch('livingCoral', 'UV-protective swimwear, skate shorts, and breathable tees', 'Energetic coral-orange built for active summer adventures.'),
+                makeSwatch('blueTurquoise', 'Tie-dye hoodies, lightweight joggers, and slip-on sneakers', 'Playful aquatic turquoise celebrating outdoor water play.'),
+                makeSwatch('illuminating', 'Graphic jersey sets, bucket hats, and sport backpacks', 'High-visibility solar yellow keeping summer kidswear joyful.'),
+              ],
+            },
+            eco: {
+              macro: { ...SWATCH_CATALOG.greenery, rationale: 'In 2028 Spring/Summer Eco-Conscious Textiles, color direction celebrates living photosynthesis with PANTONE 15-0343 TCX Greenery, Aqua Sky, and Warm Limestone.' },
+              evoTitle: '2027 Mineral Water → 2028 Living Photosynthesis & Hemp Neutrals',
+              evoText: 'Sustainable SS28 collections spotlight plant-derived Greenery leaf tones paired with clean Aqua Sky and undyed Warm Limestone.',
+              male: [
+                makeSwatch('greenery', 'Organic hemp-cotton overshirts, relaxed shorts, and canvas hats', 'Fresh chlorophyll green reflecting low-impact botanical dyes.'),
+                makeSwatch('warmTaupe', 'Undyed linen trousers, raw organic tees, and woven espadrilles', 'Natural fiber sand tone requiring zero synthetic bleaching.'),
+                makeSwatch('aquaSky', 'Mineral-washed organic poplin shirts and lightweight jackets', 'Soft water-mineral blue echoing clean coastal ecosystems.'),
+              ],
+              female: [
+                makeSwatch('aquaSky', 'Organic linen sundresses, crochet cardigans, and fluid skirts', 'Breezy mineral-aqua crafted for breathable summer weaves.'),
+                makeSwatch('peachFuzz', 'Botanical-dyed gauze blouses, wrap tops, and woven totes', 'Soft fruit-blossom hue derived from natural plant pigments.'),
+                makeSwatch('greenery', 'Tencel jumpsuits, ribbed organic tanks, and relaxed tailoring', 'Vibrant leaf-green anchoring sustainable warm-weather wardrobes.'),
+              ],
+              kids: [
+                makeSwatch('greenery', 'GOTS-certified organic rompers, sunhats, and soft playwear', 'Living sprout-green celebrating nature-first childrenswear.'),
+                makeSwatch('aquaSky', 'Recycled-cotton terry sets, muslin shirts, and canvas shoes', 'Gentle water-sky blue soft and breathable for summer.'),
+                makeSwatch('warmTaupe', 'Unbleached organic waffle sets, cardigans, and overalls', 'Pure earth-sand comfort built for durable everyday wear.'),
+              ],
+            },
+          },
+          aw: {
+            rtw: {
+              macro: { ...SWATCH_CATALOG.marsala, rationale: 'For 2028 Autumn/Winter Ready-to-Wear, palettes pivot decisively from 2027’s cool aquas into rich, grounded PANTONE 18-1438 TCX Marsala and Dress Blues.' },
+              evoTitle: '2027 Glacial Aqua → 2028 Marsala Earth & Architectural Navy',
+              evoText: 'Autumn/Winter 2028 balances 2027’s cool aquatic cycle with warm Marsala wine, Dress Blues tailoring, and Mocha Mousse knits.',
+              male: [
+                makeSwatch('dressBlues', 'Double-breasted wool overcoats, selvedge denim, and merino knits', 'Deep ink-navy serving as the cornerstone of 2028 menswear.'),
+                makeSwatch('mochaMousse', 'Suede overshirts, brushed flannel trousers, and leather boots', 'Warm roasted neutral elevating tonal Autumn/Winter layering.'),
+                makeSwatch('rifleGreen', 'Waxed field jackets, heavy-gauge fisherman knits, and cargos', 'Utilitarian woodland olive essential for cold-weather collections.'),
+              ],
+              female: [
+                makeSwatch('marsala', 'Velvet evening tailoring, silk midi skirts, and structured bags', 'Opulent wine-red leading 2028 womenswear statement dressing.'),
+                makeSwatch('warmTaupe', 'Belted cashmere wrap coats, ribbed knit columns, and tailoring', 'Quiet-luxury neutral balancing saturated wine and jewel tones.'),
+                makeSwatch('ultraViolet', 'Draped jersey gowns, mohair sweaters, and statement outerwear', 'Introduces nocturnal mystery to cold-weather womenswear palettes.'),
+              ],
+              kids: [
+                makeSwatch('tangerine', 'Quilted puffer jackets, fleece pullovers, and knit beanies', 'Warm terracotta-orange keeping winter kidswear vibrant and visible.'),
+                makeSwatch('niagara', 'Stretch corduroy dungarees, flannel shirts, and insulated parkas', 'Durable, comforting mid-blue engineered for everyday schoolwear.'),
+                makeSwatch('buckthorn', 'Sherpa-lined vests, striped rugby shirts, and winter boots', 'Golden ochre bridging playful energy with practical depth.'),
+              ],
+            },
+            luxury: {
+              macro: { ...SWATCH_CATALOG.ultraViolet, rationale: 'In 2028 Autumn/Winter Luxury Couture, evening and outerwear collections embrace dramatic PANTONE 18-3838 TCX Ultra Violet paired with Velvet Crimson and Roasted Espresso.' },
+              evoTitle: '2027 Winter Aqua → 2028 Nocturnal Ultra Violet & Velvet Couture',
+              evoText: 'Luxury AW28 houses stage dramatic nocturnal glamour through Ultra Violet velvet, Velvet Crimson silk, and Roasted Espresso leather.',
+              male: [
+                makeSwatch('pottingSoil', 'Bespoke leather trench coats, cashmere suits, and suede boots', 'Rich dark-espresso replacing harsh black in 2028 luxury menswear.'),
+                makeSwatch('dressBlues', 'Tailored wool tuxedos, fine merino turtlenecks, and silk scarves', 'Midnight navy anchoring sharp architectural evening tailoring.'),
+                makeSwatch('marsala', 'Velvet smoking jackets, brushed flannel trousers, and leather goods', 'Deep wine-bordeaux adding aristocratic warmth to winter suiting.'),
+              ],
+              female: [
+                makeSwatch('ultraViolet', 'Draped silk-velvet gowns, couture capes, and evening clutches', 'Headline 2028 royal-violet radiating theatrical luxury.'),
+                makeSwatch('vivaMagenta', 'Sculptural wool coats, satin midi dresses, and statement heels', 'Opulent berry-crimson delivering high-contrast runway drama.'),
+                makeSwatch('warmTaupe', 'Double-faced cashmere coats, knit columns, and shearling trim', 'Refined cashmere neutral softening intense jewel-toned eveningwear.'),
+              ],
+              kids: [
+                makeSwatch('dressBlues', 'Wool duffle coats, velvet party suits, and merino sweaters', 'Classic midnight blue tailored for formal winter childrenswear.'),
+                makeSwatch('vivaMagenta', 'Pleated velvet dresses, knit cardigans, and patent shoes', 'Rich berry-crimson bringing festive warmth to youth capsules.'),
+                makeSwatch('warmTaupe', 'Faux-fur collared coats, cashmere jumpers, and winter tights', 'Soft oatmeal-taupe elevating cold-weather occasionwear.'),
+              ],
+            },
+            street: {
+              macro: { ...SWATCH_CATALOG.deepTeal, rationale: 'For 2028 Autumn/Winter Streetwear & Outerwear, 2027’s bright aquas mature into storm-ready PANTONE 19-4914 TCX Deep Fjord Teal, Very Peri, and Tangerine.' },
+              evoTitle: '2027 Glacial Tech → 2028 Storm-Teal & Digital Periwinkle Techwear',
+              evoText: 'AW28 technical streetwear fuses storm-proof Deep Fjord Teal puffers with Very Peri fleece and thermal Tangerine accents.',
+              male: [
+                makeSwatch('deepTeal', 'Technical Gore-Tex parkas, cargo pants, and matte down puffers', 'Storm-ready oceanic teal anchoring 2028 winter street outerwear.'),
+                makeSwatch('tangerine', 'Heavyweight hoodies, fleece zip-ups, and high-top sneakers', 'High-contrast thermal orange energizing dark winter street layers.'),
+                makeSwatch('dressBlues', 'Raw selvedge denim, quilted overshirts, and knit beanies', 'Deep indigo-navy built for rugged cold-weather durability.'),
+              ],
+              female: [
+                makeSwatch('veryPeri', 'Cropped down puffers, velour tracksuits, and statement bags', 'Electric periwinkle bringing futuristic energy to winter streetwear.'),
+                makeSwatch('deepTeal', 'Oversized technical bombers, wide-leg cargos, and lug boots', 'Deep marine teal balancing bright digital-pastel layers.'),
+                makeSwatch('skyway', 'Brushed fleece sets, quilted totes, and knit balaclavas', 'Frosty glacier-blue offering a crisp winter highlight.'),
+              ],
+              kids: [
+                makeSwatch('tangerine', 'Insulated ski jackets, waterproof mittens, and snow boots', 'High-visibility sunset-orange essential for winter outdoor play.'),
+                makeSwatch('niagara', 'Fleece-lined hoodies, denim overalls, and insulated parkas', 'Durable mid-indigo engineered for everyday school and playground wear.'),
+                makeSwatch('jadeite', 'Color-blocked puffers, striped rugby knits, and winter hats', 'Fresh botanical mint brightening gray winter days.'),
+              ],
+            },
+            eco: {
+              macro: { ...SWATCH_CATALOG.rifleGreen, rationale: 'In 2028 Autumn/Winter Eco-Conscious Textiles, palettes root deeply in regenerative woodland pigments led by PANTONE 19-0419 TCX Rifle Green and Roasted Espresso.' },
+              evoTitle: '2027 Glacial Ice → 2028 Woodland Rifle Green & Raw Bark',
+              evoText: 'Sustainable AW28 collections honor natural earth pigments through Rifle Green wool, Roasted Espresso bark, and Buckthorn ochre.',
+              male: [
+                makeSwatch('rifleGreen', 'Recycled wool field coats, organic corduroy pants, and flannels', 'Deep forest-moss green derived from sustainable botanical dyes.'),
+                makeSwatch('pottingSoil', 'Vegetable-tanned leather boots, chunky knits, and canvas jackets', 'Rich bark-brown celebrating unbleached natural earth tones.'),
+                makeSwatch('buckthorn', 'Organic merino sweaters, quilted vests, and utility accessories', 'Warm golden-ochre reflecting plant-based dye heritage.'),
+              ],
+              female: [
+                makeSwatch('pottingSoil', 'Alpaca-blend wrap coats, ribbed knit dresses, and suede bags', 'Deep espresso-earth tone anchoring sustainable luxury knitwear.'),
+                makeSwatch('treetop', 'Organic velvet trousers, quilted recycled jackets, and wool knits', 'Lush evergreen hue bridging autumn and winter collections.'),
+                makeSwatch('warmTaupe', 'Undyed cashmere sweaters, wool culottes, and shearling vests', 'Pure natural fleece neutral highlighting tactile sustainable fibers.'),
+              ],
+              kids: [
+                makeSwatch('buckthorn', 'Organic corduroy overalls, wool-blend cardigans, and mittens', 'Warm honey-ochre tone ideal for durable, hand-me-down kidswear.'),
+                makeSwatch('rifleGreen', 'Recycled-fill puffer vests, organic jersey tees, and joggers', 'Deep woodland green connecting kids with outdoor nature.'),
+                makeSwatch('mochaMousse', 'Plant-dyed merino sweaters, quilted jackets, and knit beanies', 'Cozy roasted-cocoa neutral soft and practical for winter.'),
+              ],
+            },
+          },
+        },
+      };
+
+      const selected = MATRIX[targetYear]?.[seasonKey]?.[marketKey] || MATRIX['2027'].full.rtw;
+
+      return {
+        evolutionRuleTitle: selected.evoTitle,
+        evolutionExplanation: selected.evoText,
+        macroColor: selected.macro,
+        maleAdults: selected.male,
+        femaleAdults: selected.female,
+        kids: selected.kids,
+      };
+    }
+
+    function onForecastFilterChange() {
+      const targetYear = document.getElementById('targetYearSelect').value;
+      const seasonCycle = document.getElementById('seasonSelect').value;
+      const marketFocus = document.getElementById('marketFocusSelect').value;
+      applyBuiltInForecast(targetYear, seasonCycle, marketFocus);
     }
 
     function applyBuiltInForecast(targetYear, seasonCycle, marketFocus) {
@@ -1234,19 +1443,31 @@
       if (!raw) return null;
       const str = raw.trim();
 
-      // 1. HEX (#RRGGBB, RRGGBB, #RGB)
-      const hexMatch = str.match(/^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+      // 0. Direct Pantone Code or Name lookup (e.g., "14-4812" or "Aqua Splash")
+      const upper = str.toUpperCase();
+      const pantoneHit = PANTONE_TCX_LIBRARY.find(
+        (entry) =>
+          entry.code.toUpperCase().includes(upper) ||
+          entry.name.toUpperCase() === upper
+      );
+      if (pantoneHit && upper.length >= 4 && !upper.startsWith('#') && !upper.startsWith('RGB') && !upper.startsWith('HSL')) {
+        return parseUserColorInput(pantoneHit.hex);
+      }
+
+      // 1. HEX (#RRGGBB, RRGGBB, #RGB, #RRGGBBAA)
+      const hexMatch = str.match(/^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/);
       if (hexMatch) {
         let h = hexMatch[1];
         if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+        if (h.length === 8) h = h.slice(0, 6);
         const r = parseInt(h.slice(0, 2), 16);
         const g = parseInt(h.slice(2, 4), 16);
         const b = parseInt(h.slice(4, 6), 16);
         return { r, g, b, hex: `#${h.toUpperCase()}` };
       }
 
-      // 2. HSL: hsl(214, 19%, 45%)
-      const hslMatch = str.match(/^hsla?\(\s*([\d.]+)\s*,\s*([\d.]+)%?\s*,\s*([\d.]+)%?/i);
+      // 2. HSL: comma-separated hsl(214, 19%, 45%) OR space-separated hsl(214deg 19% 45%)
+      const hslMatch = str.match(/^hsla?\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%?[\s,]+([\d.]+)%?/i);
       if (hslMatch) {
         const h = ((parseFloat(hslMatch[1]) % 360) + 360) % 360;
         const s = Math.max(0, Math.min(100, parseFloat(hslMatch[2]))) / 100;
@@ -1267,8 +1488,8 @@
         return { r, g, b, hex: rgbToHex(r, g, b) };
       }
 
-      // 3. RGB: rgb(93, 112, 137)
-      const rgbMatch = str.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+      // 3. RGB: comma-separated rgb(93, 112, 137) OR space-separated rgb(93 112 137)
+      const rgbMatch = str.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i);
       if (rgbMatch) {
         const r = Math.max(0, Math.min(255, parseInt(rgbMatch[1], 10)));
         const g = Math.max(0, Math.min(255, parseInt(rgbMatch[2], 10)));
@@ -1343,7 +1564,9 @@
       if (!parsed) return;
 
       document.getElementById('nativeColorPicker').value = parsed.hex;
-      document.getElementById('matcherInputSwatch').style.backgroundColor = parsed.hex;
+      const inputSwatchEl = document.getElementById('matcherInputSwatch');
+      inputSwatchEl.style.background = parsed.hex;
+      inputSwatchEl.style.backgroundColor = parsed.hex;
 
       const inputLab = rgbToLab(parsed.r, parsed.g, parsed.b);
 
@@ -1377,7 +1600,7 @@
             class="flex items-center gap-2 p-2 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 hover:border-indigo-400 transition text-left overflow-hidden"
             title="Click to copy ${alt.code} (${alt.hsl})"
           >
-            <span class="w-6 h-6 rounded-lg shrink-0 border border-black/10" style="background-color: ${alt.hex};"></span>
+            <span class="w-6 h-6 rounded-lg shrink-0 border border-black/10 pantone-swatch-exact" style="background: ${alt.hex}; background-color: ${alt.hex};"></span>
             <div class="min-w-0">
               <p class="font-mono text-[10px] font-bold text-stone-800 dark:text-stone-200 truncate">${alt.code.replace('PANTONE ', '')}</p>
               <p class="text-[10px] text-stone-500 dark:text-stone-400 truncate">${alt.name}</p>
@@ -1670,44 +1893,46 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 14-
       renderVisualApparelStage(tabKey);
     }
 
-    // Returns tailored SVG garment illustrations colored in exact HSL/HEX values
+    // Returns tailored SVG garment illustrations colored in exact sRGB HEX values with crisp contrast
     function getGarmentSvg(type, fillHex) {
+      const strokeColor = 'rgba(15, 23, 42, 0.28)';
+      const seamColor = 'rgba(255, 255, 255, 0.45)';
       if (type === 'male') {
         // Tailored Menswear Overshirt / Jacket SVG
         return `
-          <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-md" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="w-28 h-28 pantone-swatch-exact" style="filter: drop-shadow(0 8px 14px rgba(15,23,42,0.16));" aria-hidden="true">
             <path d="M36 22 L48 16 L60 24 L72 16 L84 22 L106 38 L96 54 L84 46 L84 102 L36 102 L36 46 L24 54 L14 38 Z"
-                  fill="${fillHex}" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M60 24 L60 102 M48 16 L60 32 L72 16" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
-            <rect x="42" y="48" width="12" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+                  style="fill: ${fillHex};" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round" />
+            <path d="M60 24 L60 102 M48 16 L60 32 L72 16" fill="none" stroke="${seamColor}" stroke-width="1.8" />
+            <rect x="42" y="48" width="12" height="14" rx="2" fill="none" stroke="${seamColor}" stroke-width="1.5" />
           </svg>
         `;
       }
       if (type === 'female') {
         // Draped Womenswear A-Line Dress / Silhouette SVG
         return `
-          <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-md" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="w-28 h-28 pantone-swatch-exact" style="filter: drop-shadow(0 8px 14px rgba(15,23,42,0.16));" aria-hidden="true">
             <path d="M44 18 L52 28 L68 28 L76 18 L86 24 L82 48 L96 102 L24 102 L38 48 L34 24 Z"
-                  fill="${fillHex}" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M38 48 Q60 54 82 48" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
+                  style="fill: ${fillHex};" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round" />
+            <path d="M38 48 Q60 54 82 48" fill="none" stroke="${seamColor}" stroke-width="1.8" />
           </svg>
         `;
       }
       if (type === 'kids') {
         // Playful Kids Hoodie / Crewneck Sweatshirt SVG
         return `
-          <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-md" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="w-28 h-28 pantone-swatch-exact" style="filter: drop-shadow(0 8px 14px rgba(15,23,42,0.16));" aria-hidden="true">
             <path d="M42 24 Q60 12 78 24 L102 42 L92 56 L80 48 L80 98 L40 98 L40 48 L28 56 L18 42 Z"
-                  fill="${fillHex}" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M46 74 L74 74 L78 92 L42 92 Z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" />
+                  style="fill: ${fillHex};" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round" />
+            <path d="M46 74 L74 74 L78 92 L42 92 Z" fill="none" stroke="${seamColor}" stroke-width="1.8" />
           </svg>
         `;
       }
       // Woven Fabric Bolt / Swatch Drape SVG
       return `
-        <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-md" aria-hidden="true">
-          <rect x="24" y="20" width="72" height="80" rx="12" fill="${fillHex}" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
-          <path d="M24 42 Q60 52 96 42 M24 68 Q60 78 96 68" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+        <svg viewBox="0 0 120 120" class="w-28 h-28 pantone-swatch-exact" style="filter: drop-shadow(0 8px 14px rgba(15,23,42,0.16));" aria-hidden="true">
+          <rect x="24" y="20" width="72" height="80" rx="12" style="fill: ${fillHex};" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2" />
+          <path d="M24 42 Q60 52 96 42 M24 68 Q60 78 96 68" fill="none" stroke="${seamColor}" stroke-width="1.8" />
         </svg>
       `;
     }
@@ -1747,17 +1972,17 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 14-
           const displayCode = isHsl ? c.hsl : c.pantoneCode;
           return `
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 overflow-hidden shadow-sm flex flex-col justify-between">
-              <div
-                class="h-44 swatch-fabric-texture twill-weave-bg p-4 flex flex-col items-center justify-between relative"
-                style="background-color: ${hex};"
-              >
+              <div class="h-48 bg-stone-100/90 dark:bg-slate-950/90 p-4 flex flex-col items-center justify-between relative border-b border-stone-200/70 dark:border-slate-800">
                 <div class="w-full flex items-center justify-between">
-                  <span class="px-2 py-0.5 rounded-md bg-white/90 text-stone-900 font-mono text-[10px] font-bold">
+                  <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-slate-700 font-mono text-[10px] font-bold">
                     ${c.tag}
                   </span>
-                  <span class="px-2 py-0.5 rounded-md bg-black/35 text-white font-mono text-[10px]">
-                    ${hex}
-                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-4 h-4 rounded-md border border-black/15 pantone-swatch-exact" style="background: ${hex}; background-color: ${hex};"></span>
+                    <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-slate-700 font-mono text-[10px]">
+                      ${hex}
+                    </span>
+                  </div>
                 </div>
                 ${getGarmentSvg(c.garmentType, hex)}
               </div>
@@ -1857,8 +2082,18 @@ For every color, supply an authentic formal Pantone TCX code (e.g., "PANTONE 14-
 
     function normalizeHex(hex) {
       if (!hex) return '#85CED1';
-      let clean = hex.trim();
+      let clean = String(hex).trim();
+      if (clean.startsWith('rgb') || clean.startsWith('hsl')) {
+        const parsed = parseUserColorInput(clean);
+        if (parsed) return parsed.hex;
+      }
       if (!clean.startsWith('#')) clean = '#' + clean;
+      if (/^#[0-9A-Fa-f]{3}$/.test(clean)) {
+        clean = '#' + clean.slice(1).split('').map((c) => c + c).join('');
+      }
+      if (/^#[0-9A-Fa-f]{8}$/.test(clean)) {
+        clean = clean.slice(0, 7);
+      }
       return /^#[0-9A-Fa-f]{6}$/.test(clean) ? clean.toUpperCase() : '#85CED1';
     }
 
